@@ -1,0 +1,132 @@
+:root {
+  /* Brand colors */
+  --fri-white: #ffffff;
+  --fri-ink: #1d1724;
+  --fri-gold: #d9b783;
+  --fri-gold-hover: #c9a46d;
+  --fri-teal: #0e6f73;
+  --fri-sand: #f7f3ec;
+  --fri-copper: #b44420;
+  --fri-muted: #5b5661;
+  --fri-border: #e4dfd6;
+
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--fri-ink);
+  background-color: var(--fri-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--fri-white);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  display: block;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+#root {
+  max-width: none;
+  text-align: left;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Shared FRI logo */
+
+.fri-brand-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fri-ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.fri-geometric-logo {
+  width: 38px;
+  height: 38px;
+  display: block;
+  color: var(--fri-ink);
+  flex-shrink: 0;
+}
+
+.fri-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fri-brand-wordmark {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.fri-brand-title {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--fri-muted);
+}
+
+::selection {
+  background: #e9d8b9;
+  color: var(--fri-ink);
+}
+
+@media (max-width: 540px) {
+  .fri-geometric-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .fri-brand-wordmark {
+    font-size: 20px;
+  }
+
+  .fri-brand-title {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
