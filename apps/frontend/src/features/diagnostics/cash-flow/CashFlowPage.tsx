@@ -39,7 +39,9 @@ import CashFlowSummary from "./components/CashFlowSummary";
 import CashFlowIndicators from "./components/CashFlowIndicators";
 import CashFlowStatement from "./components/CashFlowStatement";
 import CashFlowWaterfall from "./components/CashFlowWaterfall";
-import CashFlowTrend from "./components/CashFlowTrend";
+import CashFlowTrend, {
+  CashFlowOverviewCharts,
+} from "./components/CashFlowTrend";
 import CashFlowForecast from "./components/CashFlowForecast";
 
 import "../financial-health/financial-health.css";
@@ -274,41 +276,49 @@ function CashFlowWorkspace({
 
       </nav>
 
-      {dimension === "overview" && (
 
-        <>
+{dimension === "overview" && (
 
-          <CashFlowIndicators
-            facts={facts}
-            language={language}
-          />
+  <>
 
-          <div className="cf-two-columns">
+    <CashFlowIndicators
+      facts={facts}
+      language={language}
+    />
 
-            <CashFlowWaterfall
-              facts={facts}
-              language={language}
-            />
+    <div className="cf-two-columns">
 
-            <CashFlowTrend
-              facts={facts}
-              mode={mode}
-              language={language}
-              year={year}
-            />
+      <CashFlowWaterfall
+        facts={facts}
+        language={language}
+      />
 
-          </div>
+      <CashFlowTrend
+        facts={facts}
+        mode={mode}
+        language={language}
+        year={year}
+      />
 
-          <CashFlowStatement
-            facts={facts}
-            previousFacts={previousFacts}
-            language={language}
-            year={year}
-          />
+    </div>
 
-        </>
+    <CashFlowOverviewCharts
+      facts={facts}
+      language={language}
+      extended={extended}
+    />
 
-      )}
+    <CashFlowStatement
+      facts={facts}
+      previousFacts={previousFacts}
+      language={language}
+      year={year}
+    />
+
+  </>
+
+)}
+
 
       {dimension === "statement" && (
 

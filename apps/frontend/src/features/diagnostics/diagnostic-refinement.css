@@ -1,0 +1,33 @@
+/* FRI — shared refinements for Financial Health, Credit Risk and Fraud. */
+.fri-refined-diagnostic { --dr-blue: #2f5f8f; }
+.db-dark .fri-refined-diagnostic { --dr-blue: #86b6df; }
+.fri-refined-diagnostic .fh-card { background: var(--db-surface); }
+.fri-refined-diagnostic .fh-chart,
+.fri-refined-diagnostic .fd-chart { background: transparent; border: 0; box-shadow: none; }
+.fri-refined-diagnostic .fh-dimensions { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+.fri-refined-diagnostic .fh-dimensions button { white-space: nowrap; flex-shrink: 0; }
+.dr-accent-teal { --dr-accent: var(--db-teal); }
+.dr-accent-gold { --dr-accent: var(--db-attention); }
+.dr-accent-plum { --dr-accent: var(--db-plum); }
+.fri-refined-diagnostic .dr-metric {
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+  width: 100%; min-width: 0; min-height: 134px; padding: 18px 20px;
+  color: var(--db-ink); cursor: pointer; border: 1px solid var(--db-border); border-radius: 9px;
+}
+.fri-refined-diagnostic .dr-metric:hover { background: var(--db-hover); }
+.fri-refined-diagnostic .dr-metric:focus-visible { outline: 2px solid var(--db-teal); outline-offset: -3px; }
+.dr-metric-title { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; }
+.dr-metric-title i { width: 3px; height: 16px; border-radius: 3px; background: var(--dr-accent); flex-shrink: 0; }
+.dr-metric-title svg { margin-left: auto; color: var(--db-muted); flex-shrink: 0; }
+.dr-rotated { transform: rotate(180deg); }
+.dr-metric-value { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.2; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.dr-metric-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; font-size: 11px; color: var(--db-muted); }
+.dr-metric-footer svg { color: var(--dr-accent); flex-shrink: 0; }
+.dr-dot-blue { background: var(--dr-blue); }
+.fri-refined-diagnostic .fh-position-block > strong { font-size: clamp(24px, 2.1vw, 30px); overflow-wrap: anywhere; }
+.fri-refined-diagnostic .fd-priority-card { padding: 14px 18px; gap: 7px; }
+.fri-refined-diagnostic .fd-priority-card > strong { font-size: 32px; }
+.fri-refined-diagnostic .fd-chart-note { font-size: 12px; }
+.fri-refined-diagnostic .fh-evidence-panel { scroll-margin-top: 96px; }
+.dr-demo-link { align-self: center; margin-top: 8px; }
+@media (max-width: 700px) { .fri-refined-diagnostic .dr-metric { padding: 15px; } .dr-metric-title { font-size: 12px; } }

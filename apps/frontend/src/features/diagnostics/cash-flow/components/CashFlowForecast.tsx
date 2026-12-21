@@ -293,7 +293,14 @@ export default function CashFlowForecast({
                 unit="M"
               />
 
-              <Tooltip contentStyle={cashChartStyle} />
+              <Tooltip
+  contentStyle={cashChartStyle}
+  formatter={value =>
+    typeof value === "number"
+      ? formatCash(value, language)
+      : String(value ?? "—")
+  }
+/>
 
               <ReferenceLine
                 y={threshold}

@@ -88,12 +88,13 @@
 .cf-chart-frame {
   width: 100%;
   min-width: 0;
-  padding: 12px;
 
-  border: 1px solid var(--db-border);
-  border-radius: 6px;
+  padding: 0;
 
-  background: var(--db-sand);
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
 
   flex: 1;
   display: flex;
@@ -1383,6 +1384,184 @@ button.cf-metric:focus-visible {
 
   .cf-working-chevron,
   .cf-working-row {
+    transition: none;
+  }
+
+}
+
+/* =========================================
+   COMPACT OVERVIEW INDICATORS
+   ========================================= */
+
+.fri-cash-flow .cf-overview-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+  gap: 16px;
+}
+
+.cf-overview-item {
+  min-width: 0;
+
+  background: var(--db-surface);
+
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  transition: border-color 160ms ease;
+}
+
+.cf-overview-item:hover,
+.cf-overview-item.is-expanded {
+  border-color: var(--cf-accent);
+}
+
+/* Compact cards without tinted backgrounds */
+
+.fri-cash-flow .cf-overview-item .cf-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 115px;
+
+  padding: 15px 17px;
+
+  gap: 9px;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--db-ink);
+
+  box-shadow: none;
+  text-align: left;
+}
+
+.fri-cash-flow
+.cf-overview-item
+button.cf-metric:hover {
+  transform: none;
+  box-shadow: none;
+
+  background: var(--db-hover);
+}
+
+.cf-overview-item .cf-metric-title {
+  color: var(--db-ink);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.cf-overview-item .cf-metric-title > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cf-indicator-accent {
+  display: inline-block;
+
+  width: 3px;
+  height: 14px;
+
+  flex-shrink: 0;
+
+  border-radius: 2px;
+  background: var(--cf-accent);
+}
+
+.cf-overview-item .cf-metric-number {
+  color: var(--db-ink);
+  font-size: 29px;
+}
+
+.cf-overview-item .cf-metric-footer {
+  color: var(--db-muted);
+  font-size: 11px;
+}
+
+.cf-overview-item .cf-metric-footer svg {
+  color: var(--cf-accent);
+}
+
+.cf-overview-item .cf-metric-title svg {
+  color: var(--db-muted);
+
+  transition: transform 180ms ease;
+}
+
+.cf-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Direct inline calculation */
+
+.cf-overview-calculation {
+  padding: 14px;
+
+  border-top: 1px solid var(--db-border);
+
+  background: var(--db-sand);
+
+  scroll-margin-top: 100px;
+
+  animation: cf-expand-in 180ms ease-out;
+}
+
+.cf-overview-calculation
+.cf-compact-formula {
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.cf-overview-calculation
+.cf-compact-input-row {
+  font-size: 12px;
+}
+
+.cf-overview-calculation
+.cf-compact-result strong {
+  font-size: 22px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+
+  .fri-cash-flow .cf-overview-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .fri-cash-flow .cf-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-overview-item .cf-metric-number {
+    font-size: 27px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cf-overview-calculation {
+    animation: none;
+  }
+
+  .cf-overview-item,
+  .cf-overview-item .cf-metric-title svg {
     transition: none;
   }
 

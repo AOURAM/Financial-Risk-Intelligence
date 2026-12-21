@@ -13,10 +13,12 @@ import FinancialHealthPage from "../features/diagnostics/financial-health/Financ
 import CreditRiskPage from "../features/diagnostics/credit-risk/CreditRiskPage";
 import FraudDetectionPage from "../features/diagnostics/fraud-detection/FraudDetectionPage";
 import CashFlowPage from "../features/diagnostics/cash-flow/CashFlowPage";
+import BankruptcyRiskPage from "../features/diagnostics/bankruptcy-risk/BankruptcyRiskPage";
 
 export default function AppRoutes() {
   return (
     <Routes>
+
       <Route path="/" element={<LandingPage />} />
 
       <Route path="/login" element={<LoginPage />} />
@@ -50,6 +52,12 @@ export default function AppRoutes() {
         path="/diagnostics/cash-flow"
         element={<CashFlowPage />}
       />
+
+      <Route
+        path="/diagnostics/bankruptcy-risk"
+        element={<BankruptcyRiskPage />}
+      />
+
     </Routes>
   );
 }

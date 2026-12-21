@@ -69,7 +69,8 @@ type DashboardProps = {
     | "financial-health"
     | "credit-risk"
     | "fraud-detection"
-    | "cash-flow";
+    | "cash-flow"
+    | "bankruptcy-risk";
 
   renderContent?: (language: Language) => ReactNode;
 };
@@ -379,7 +380,8 @@ const previewModule = (name: string) => {
             diagnostic.id === "financial-health" ||
             diagnostic.id === "credit-risk" ||
             diagnostic.id === "fraud-detection"||
-            diagnostic.id === "cash-flow"
+            diagnostic.id === "cash-flow" ||
+            diagnostic.id === "bankruptcy-risk"
           ) {
             const query = isFull
               ? "?preview=full"

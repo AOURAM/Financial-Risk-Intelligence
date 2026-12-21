@@ -82,10 +82,6 @@ export default function CashFlowIndicators({
       ? cashIndicators
       : cashIndicators.slice(0, 6);
 
-  const selected = indicators.find(
-    indicator => indicator.id === selectedId
-  );
-
   useEffect(() => {
 
     if (selectedId && detailsRef.current) {
@@ -372,7 +368,9 @@ export default function CashFlowIndicators({
   }
 
   /* =====================================
-     OVERVIEW — EXISTING COLORED CARDS
+   
+  /* =====================================
+     OVERVIEW — COMPACT EXPANDABLE CARDS
      ===================================== */
 
   return (
@@ -391,8 +389,8 @@ export default function CashFlowIndicators({
 
           <p>
             {t(
-              "Select an indicator to inspect its calculation.",
-              "Sélectionnez un indicateur pour examiner son calcul."
+              "Select an indicator to view its calculation.",
+              "Sélectionnez un indicateur pour voir son calcul."
             )}
           </p>
 
@@ -402,10 +400,8 @@ export default function CashFlowIndicators({
           type="button"
           className="cf-text-button"
           onClick={() => {
-
             setShowAll(!showAll);
             setSelectedId(null);
-
           }}
         >
 
@@ -419,7 +415,7 @@ export default function CashFlowIndicators({
 
       </div>
 
-      <div className="cf-metric-grid">
+      <div className="cf-metric-grid cf-overview-grid">
 
         {indicators.map(indicator => {
 
@@ -432,104 +428,99 @@ export default function CashFlowIndicators({
             selectedId === indicator.id;
 
           return (
-            <button
+
+            <article
               key={indicator.id}
-              type="button"
-              className={`cf-metric cf-${indicator.color} ${
-                isOpen ? "cf-metric-selected" : ""
+              className={`cf-overview-item cf-${indicator.color} ${
+                isOpen ? "is-expanded" : ""
               }`}
-              aria-expanded={isOpen}
-              aria-controls={
-                isOpen ? detailId : undefined
-              }
-              onClick={() =>
-                toggleIndicator(indicator.id)
-              }
             >
 
-              <div className="cf-metric-title">
+              <button
+                type="button"
+                className="cf-metric"
+                aria-expanded={isOpen}
+                aria-controls={
+                  isOpen ? detailId : undefined
+                }
+                onClick={() =>
+                  toggleIndicator(indicator.id)
+                }
+              >
 
-                <span>
-                  {indicator.label[language]}
-                </span>
+                <div className="cf-metric-title">
 
-                <Info size={15} />
+                  <span>
+                    <i className="cf-indicator-accent" />
 
-              </div>
+                    {indicator.label[language]}
+                  </span>
 
-              <strong className="cf-metric-number">
+                  <ChevronDown
+                    size={15}
+                    className={
+                      isOpen ? "cf-chevron-open" : ""
+                    }
+                  />
 
-                {formatCash(
-                  value,
-                  language,
-                  indicator.unit
-                )}
+                </div>
 
-              </strong>
+                <strong className="cf-metric-number">
 
-              <div className="cf-metric-footer">
+                  {formatCash(
+                    value,
+                    language,
+                    indicator.unit
+                  )}
 
-                <span>
+                </strong>
 
-                  {value === null
-                    ? t(
-                        "Evidence required",
-                        "Justificatifs requis"
-                      )
-                    : t(
-                        "View calculation",
-                        "Voir le calcul"
-                      )}
+                <div className="cf-metric-footer">
 
-                </span>
+                  <span>
 
-                <ArrowRight size={15} />
+                    {value === null
+                      ? t(
+                          "Evidence required",
+                          "Justificatifs requis"
+                        )
+                      : t(
+                          "View calculation",
+                          "Voir le calcul"
+                        )}
 
-              </div>
+                  </span>
 
-            </button>
+                  <Info size={13} />
+
+                </div>
+
+              </button>
+
+              {isOpen && (
+
+                <div
+                  id={detailId}
+                  ref={detailsRef}
+                  className="cf-overview-calculation"
+                  role="region"
+                  aria-label={
+                    indicator.label[language]
+                  }
+                >
+
+                  {renderCalculation(indicator)}
+
+                </div>
+
+              )}
+
+            </article>
+
           );
         })}
 
       </div>
-
-      {selected && (
-
-        <div
-          id={detailId}
-          ref={detailsRef}
-          className="fh-card cf-details"
-          role="region"
-          aria-label={selected.label[language]}
-        >
-
-          <div className="cf-section-heading">
-
-            <h2>
-              {selected.label[language]}
-            </h2>
-
-            <button
-              type="button"
-              className="cf-icon-button"
-              aria-label={t(
-                "Close calculation",
-                "Fermer le calcul"
-              )}
-              onClick={() => setSelectedId(null)}
-            >
-
-              <X size={18} />
-
-            </button>
-
-          </div>
-
-          {renderCalculation(selected)}
-
-        </div>
-
-      )}
 
     </section>
   );

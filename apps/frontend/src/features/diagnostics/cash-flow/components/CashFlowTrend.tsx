@@ -199,9 +199,18 @@ export default function CashFlowTrend({
                   stroke="var(--db-muted)"
                 />
 
-                <Tooltip
-                  contentStyle={cashChartStyle}
-                />
+<Tooltip
+  contentStyle={cashChartStyle}
+  cursor={{
+    fill: "var(--db-hover)",
+    opacity: 0.5,
+  }}
+  formatter={value =>
+    typeof value === "number"
+      ? formatCash(value, language)
+      : String(value ?? "—")
+  }
+/>
 
                 <Bar
                   dataKey="value"
