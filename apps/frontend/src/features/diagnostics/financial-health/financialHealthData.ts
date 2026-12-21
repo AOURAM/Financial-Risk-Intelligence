@@ -3,13 +3,13 @@ import {
   sampleFinancials,
   performance,
   tr,
-} from "../dashboard/dashboardData";
+} from "../../dashboard/dashboardData";
 
 import type {
   Language,
   DashboardMode,
   Bilingual,
-} from "../dashboard/dashboardData";
+} from "../../dashboard/dashboardData";
 
 export type Dimension =
   | "liquidity"

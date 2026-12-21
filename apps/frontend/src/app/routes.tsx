@@ -9,7 +9,7 @@ import DashboardPage from "../features/dashboard/DashboardPage";
 import CompaniesPage from "../features/companies/CompaniesPage";
 import DocumentsPage from "../features/documents/DocumentsPage";
 
-import FinancialHealthPage from "../features/financial-health/FinancialHealthPage";
+import FinancialHealthPage from "../features/diagnostics/financial-health/FinancialHealthPage";
 
 export default function AppRoutes() {
   return (

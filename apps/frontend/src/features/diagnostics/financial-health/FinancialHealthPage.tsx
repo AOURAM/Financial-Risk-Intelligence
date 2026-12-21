@@ -31,19 +31,19 @@ import {
   Bar,
 } from "recharts";
 
-import DashboardPage from "../dashboard/DashboardPage";
+import DashboardPage from "../../dashboard/DashboardPage";
 
 import {
   sampleCompany,
   performance,
-} from "../dashboard/dashboardData";
+} from "../../dashboard/dashboardData";
 
 import type {
   Language,
   DashboardMode,
-} from "../dashboard/dashboardData";
+} from "../../dashboard/dashboardData";
 
-import { useCompanyStore } from "../companies/companyStore";
+import { useCompanyStore } from "../../companies/companyStore";
 
 import {
   dimensions,
