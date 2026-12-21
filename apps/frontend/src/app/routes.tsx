@@ -4,7 +4,7 @@ import LoginPage from "../features/authentication/LoginPage";
 import SignUpPage from "../features/authentication/SignUpPage";
 import OnboardingPage from "../features/onboarding/OnboardingPage";
 import DashboardPage from "../features/dashboard/DashboardPage";
-
+import CompaniesPage from "../features/companies/CompaniesPage";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -13,6 +13,7 @@ export default function AppRoutes() {
       <Route path="/signup" element={<SignUpPage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/companies" element={<CompaniesPage />} />
     </Routes>
   );
 }

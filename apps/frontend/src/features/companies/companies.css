@@ -1,0 +1,1243 @@
+/* =========================================
+   FRI — Companies
+   Uses the shared dashboard design tokens
+   ========================================= */
+
+.fri-dashboard .co-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   PAGE HEADING
+   ========================================= */
+
+.co-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.co-page-heading h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--db-ink);
+  margin: 7px 0;
+  letter-spacing: -0.025em;
+}
+
+.co-page-heading p:not(.db-eyebrow) {
+  color: var(--db-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.co-page-heading .db-primary-button {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+/* Development preview */
+
+.co-preview {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  color: var(--db-muted);
+  font-size: 11px;
+}
+
+.co-preview select {
+  width: auto;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+  background: var(--db-surface);
+  color: var(--db-ink);
+}
+
+.co-page .db-demo-banner {
+  justify-content: flex-start;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.co-page .db-demo-banner > svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+}
+
+/* =========================================
+   PORTFOLIO STATISTICS
+   ========================================= */
+
+.co-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fri-dashboard .co-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 128px;
+  padding: 22px;
+}
+
+.co-stat > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.co-stat span {
+  color: var(--db-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.co-stat strong {
+  color: var(--db-ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.co-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+}
+
+.co-stat-warning {
+  background: var(--db-warning-bg);
+  color: var(--db-attention);
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+   ========================================= */
+
+.fri-dashboard .co-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.co-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.co-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  color: var(--db-muted);
+}
+
+.co-search:focus-within {
+  border-color: var(--db-teal);
+  box-shadow: 0 0 0 3px var(--db-teal-soft);
+}
+
+.co-search > svg {
+  flex-shrink: 0;
+}
+
+.co-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--db-ink);
+}
+
+.co-search input::placeholder {
+  color: var(--db-muted);
+  opacity: 0.8;
+}
+
+.co-search .db-icon-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 5px;
+  border: 0;
+}
+
+.co-view-switch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--db-border);
+  background: var(--db-sand);
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.fri-dashboard .co-view-switch button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  color: var(--db-muted);
+  font-size: 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+}
+
+.fri-dashboard .co-view-switch button:hover {
+  color: var(--db-ink);
+}
+
+.fri-dashboard .co-view-switch .co-view-active {
+  color: var(--db-teal);
+  background: var(--db-surface);
+  border-color: var(--db-border);
+  font-weight: 600;
+}
+
+.co-filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fri-dashboard .co-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+  background: var(--db-surface);
+  color: var(--db-ink);
+  font-size: 12px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.co-toolbar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--db-muted);
+  font-size: 12px;
+  border-top: 1px solid var(--db-border);
+  padding-top: 13px;
+}
+
+/* =========================================
+   COMPANY PORTFOLIO — CARD VIEW
+   ========================================= */
+
+.co-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fri-dashboard .co-company-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 24px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fri-dashboard .co-company-card:hover {
+  border-color: var(--db-teal);
+  box-shadow: 0 3px 10px rgba(11, 31, 33, 0.04);
+}
+
+.co-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.co-company-icon,
+.co-profile-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+  border: 1px solid var(--db-border);
+}
+
+.fri-dashboard .co-company-card h2 {
+  color: var(--db-ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.fri-dashboard .co-company-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--db-muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.co-company-location svg {
+  flex-shrink: 0;
+}
+
+.fri-dashboard .co-muted {
+  color: var(--db-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.co-company-card > .co-muted {
+  margin-top: 3px;
+}
+
+.co-card-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  margin: 20px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.co-card-data > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.co-card-data span {
+  color: var(--db-muted);
+  font-size: 11px;
+}
+
+.co-card-data strong {
+  color: var(--db-ink);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.co-company-card .db-status {
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.co-company-card .db-status-teal {
+  background: var(--db-teal-soft);
+  color: var(--db-success);
+}
+
+/* Diagnostic readiness */
+
+.co-readiness {
+  margin-top: auto;
+}
+
+.co-readiness > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.co-readiness strong {
+  color: var(--db-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.co-readiness .db-readiness-bar {
+  height: 6px;
+  margin: 10px 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.co-readiness-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--db-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.co-readiness-label svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+  margin-top: 2px;
+}
+
+/* Company actions */
+
+.co-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 16px;
+  border-top: 1px solid var(--db-border);
+}
+
+.co-actions > .db-secondary-button {
+  flex: 1;
+  justify-content: space-between;
+  min-height: 38px;
+}
+
+.co-actions .db-icon-button {
+  flex-shrink: 0;
+  width: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 8px;
+}
+
+/* =========================================
+   COMPANY PORTFOLIO — TABLE VIEW
+   ========================================= */
+
+.co-table {
+  width: 100%;
+  min-width: 1000px;
+}
+
+.co-table th {
+  padding: 10px 13px;
+}
+
+.co-table td {
+  padding: 14px 13px;
+  vertical-align: middle;
+}
+
+.co-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.co-table tbody tr:hover {
+  background: var(--db-hover);
+}
+
+.co-table-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.co-table-name svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+}
+
+.co-table .co-actions {
+  border-top: 0;
+  padding-top: 0;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.co-table .co-actions .db-secondary-button {
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.co-table .co-actions .db-icon-button {
+  width: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 7px;
+}
+
+/* =========================================
+   EMPTY STATES
+   ========================================= */
+
+.fri-dashboard .co-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 370px;
+  gap: 13px;
+  padding: 42px;
+}
+
+.co-empty-icon {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+  border-radius: 16px;
+  margin-bottom: 8px;
+}
+
+.co-empty h2 {
+  font-family: "Newsreader", Georgia, serif;
+  color: var(--db-ink);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.co-empty p {
+  max-width: 430px;
+  font-size: 13px;
+  color: var(--db-muted);
+  line-height: 1.8;
+}
+
+.co-empty .db-primary-button,
+.co-empty .db-secondary-button {
+  margin-top: 7px;
+}
+
+/* =========================================
+   COMPANY PROFILE
+   ========================================= */
+
+.co-back-button {
+  align-self: flex-start;
+}
+
+.fri-dashboard .co-profile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding: 28px;
+}
+
+.co-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.co-profile-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 11px;
+}
+
+.co-profile-identity > div:last-child {
+  min-width: 0;
+}
+
+.co-profile-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.co-profile-name h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--db-ink);
+  overflow-wrap: anywhere;
+}
+
+.co-profile-identity p {
+  color: var(--db-muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.co-profile-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Profile tabs */
+
+.co-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--db-border);
+  scrollbar-width: thin;
+}
+
+.fri-dashboard .co-tabs button {
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--db-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 15px 16px;
+  white-space: nowrap;
+}
+
+.fri-dashboard .co-tabs button:hover {
+  color: var(--db-ink);
+}
+
+.fri-dashboard .co-tabs .co-tab-active {
+  color: var(--db-teal);
+  border-bottom-color: var(--db-teal);
+  font-weight: 600;
+}
+
+.co-profile-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* =========================================
+   COMPANY INFORMATION AND ACCOUNTING
+   ========================================= */
+
+.co-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 30px;
+  padding: 5px 0 16px;
+}
+
+.co-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.co-detail-item span {
+  color: var(--db-muted);
+  font-size: 12px;
+}
+
+.co-detail-item strong {
+  color: var(--db-ink);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.co-identifiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.co-identifiers > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 16px;
+  min-width: 130px;
+  max-width: 100%;
+  border: 1px solid var(--db-border);
+  background: var(--db-sand);
+  border-radius: 6px;
+}
+
+.co-identifiers span {
+  color: var(--db-muted);
+  font-size: 11px;
+}
+
+.co-identifiers strong {
+  color: var(--db-ink);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.co-page .db-card h3 {
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--db-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.co-policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--db-border);
+  background: var(--db-sand);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 22px;
+}
+
+.co-policy svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+  margin-top: 2px;
+}
+
+.co-policy p {
+  color: var(--db-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DOCUMENTS AND DIAGNOSTICS
+   ========================================= */
+
+.co-document-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border);
+  margin: 15px 0 18px;
+}
+
+.co-document-counts > div {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-right: 1px solid var(--db-border);
+}
+
+.co-document-counts > div:first-child {
+  padding-left: 0;
+}
+
+.co-document-counts > div:last-child {
+  border-right: 0;
+}
+
+.co-document-counts strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--db-ink);
+}
+
+.co-document-counts span {
+  color: var(--db-muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.co-diagnostic-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.co-diagnostic-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--db-border);
+  font-size: 12px;
+  color: var(--db-ink);
+}
+
+.co-diagnostic-list .db-status {
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.co-profile-overview-grid .db-primary-button {
+  margin-top: 20px;
+}
+
+/* Activity */
+
+.co-activity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  border-top: 1px solid var(--db-border);
+  padding: 16px 0;
+}
+
+.co-activity-row svg {
+  flex-shrink: 0;
+  color: var(--db-success);
+  margin-top: 3px;
+}
+
+.co-activity-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.co-activity-row strong {
+  font-size: 13px;
+  color: var(--db-ink);
+}
+
+.co-activity-row span {
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+/* =========================================
+   ADD AND EDIT COMPANY
+   ========================================= */
+
+.co-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.co-form-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 14px 16px;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: 9px;
+}
+
+.co-form-progress span {
+  color: var(--db-muted);
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.co-form-progress svg {
+  flex-shrink: 0;
+  color: var(--db-muted);
+}
+
+.co-form-progress .co-step-active {
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+  font-weight: 600;
+}
+
+.fri-dashboard .co-company-form {
+  padding: 30px;
+}
+
+.co-company-form h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--db-ink);
+  margin-bottom: 22px;
+}
+
+.co-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.co-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.co-field > span {
+  color: var(--db-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.co-required {
+  color: var(--db-attention);
+}
+
+.fri-dashboard .co-field input,
+.fri-dashboard .co-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  background: var(--db-surface);
+  color: var(--db-ink);
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.co-field input::placeholder {
+  color: var(--db-muted);
+  opacity: 0.8;
+}
+
+.fri-dashboard .co-field input:focus,
+.fri-dashboard .co-field select:focus,
+.fri-dashboard .co-filters select:focus {
+  border-color: var(--db-teal);
+  box-shadow: 0 0 0 3px var(--db-teal-soft);
+  outline: none;
+}
+
+.fri-dashboard .co-field select:disabled {
+  background: var(--db-sand);
+  color: var(--db-muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.co-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.co-section-heading h2 {
+  margin-bottom: 4px;
+}
+
+.co-section-heading p {
+  color: var(--db-muted);
+  font-size: 12px;
+}
+
+.co-identifier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 42px;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fri-dashboard .co-delete-button {
+  width: 42px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--db-critical);
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+}
+
+.fri-dashboard .co-delete-button:hover {
+  border-color: var(--db-critical);
+}
+
+.fri-dashboard .co-error {
+  background: var(--db-warning-bg);
+  color: var(--db-critical);
+  border: 1px solid var(--db-critical);
+  border-radius: 7px;
+  padding: 12px 15px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.co-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 22px;
+  margin-top: 28px;
+  border-top: 1px solid var(--db-border);
+}
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+/* Shared dashboard variables automatically
+   style all Companies surfaces in dark mode. */
+
+.db-dark .co-company-card:hover {
+  border-color: var(--db-teal);
+  box-shadow: none;
+}
+
+.db-dark .co-company-icon,
+.db-dark .co-profile-icon {
+  background: #1a3739;
+  color: #70b8b0;
+}
+
+.db-dark .co-stat-warning {
+  background: #342c21;
+  color: #d5aa61;
+}
+
+.db-dark .co-field input,
+.db-dark .co-field select,
+.db-dark .co-filters select,
+.db-dark .co-preview select {
+  color-scheme: dark;
+}
+
+.db-dark .co-identifiers > div {
+  background: var(--db-hover);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1250px) {
+  .co-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .co-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .co-profile-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .co-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .co-page-heading h1 {
+    font-size: 33px;
+  }
+
+  .co-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .co-company-form {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .fri-dashboard .co-page {
+    gap: 18px;
+  }
+
+  .co-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .co-page-heading h1 {
+    font-size: 32px;
+  }
+
+  .co-page-heading > .db-primary-button {
+    width: 100%;
+  }
+
+  .co-preview {
+    justify-content: space-between;
+  }
+
+  .co-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .fri-dashboard .co-stat {
+    padding: 15px;
+    min-height: 110px;
+    gap: 7px;
+  }
+
+  .co-stat strong {
+    font-size: 34px;
+  }
+
+  .co-stat span {
+    font-size: 11px;
+  }
+
+  .co-stat-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .co-stat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .co-toolbar-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .co-search {
+    width: 100%;
+  }
+
+  .co-view-switch {
+    align-self: flex-end;
+  }
+
+  .co-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .fri-dashboard .co-company-card {
+    padding: 18px;
+  }
+
+  .co-company-card h2 {
+    font-size: 23px;
+  }
+
+  .co-profile-name h1 {
+    font-size: 28px;
+  }
+
+  .co-profile-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .fri-dashboard .co-profile-header {
+    padding: 18px;
+  }
+
+  .co-profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .co-detail-grid,
+  .co-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .co-form-progress {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .co-form-progress span {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .fri-dashboard .co-company-form {
+    padding: 20px;
+  }
+
+  .co-section-heading {
+    flex-direction: column;
+  }
+
+  .co-identifier-row {
+    grid-template-columns: minmax(0, 1fr) 42px;
+  }
+
+  .co-identifier-row > .co-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .co-diagnostic-list > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .fri-dashboard .co-empty {
+    min-height: 320px;
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .co-stats-grid,
+  .co-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .co-form-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
