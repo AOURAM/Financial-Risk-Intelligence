@@ -62,7 +62,12 @@ import "@fontsource/newsreader/500.css";
 import "./dashboard.css";
 
 type DashboardProps = {
-  section?: "overview" | "companies" | "documents";
+  section?:
+    | "overview"
+    | "companies"
+    | "documents"
+    | "financial-health";
+
   renderContent?: (language: Language) => ReactNode;
 };
 export default function DashboardPage({
@@ -355,20 +360,38 @@ const previewModule = (name: string) => {
             />
           </button>
 
-          {diagnosticsOpen && (
-            <div className="db-subnavigation">
-              {diagnostics.map((diagnostic) => (
-                <button
-                  key={diagnostic.id}
-                  onClick={() =>
-                    previewModule(diagnostic.title[language])
-                  }
-                >
-                  {diagnostic.title[language]}
-                </button>
-              ))}
-            </div>
-          )}
+{diagnosticsOpen && (
+  <div className="db-subnavigation">
+    {diagnostics.map((diagnostic) => (
+      <button
+        key={diagnostic.id}
+        aria-current={
+          section === "financial-health" &&
+          diagnostic.id === "financial-health"
+            ? "page"
+            : undefined
+        }
+        onClick={() => {
+          if (diagnostic.id === "financial-health") {
+            const query = isFull
+              ? "?preview=full"
+              : isPartial
+                ? "?preview=partial"
+                : "";
+
+            navigate(`/diagnostics/financial-health${query}`);
+            setMobileMenu(false);
+            return;
+          }
+
+          previewModule(diagnostic.title[language]);
+        }}
+      >
+        {diagnostic.title[language]}
+      </button>
+    ))}
+  </div>
+)}
 
           <button
             className="db-nav-item"

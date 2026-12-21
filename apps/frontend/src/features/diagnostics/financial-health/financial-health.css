@@ -1,0 +1,1265 @@
+
+/* =========================================
+   FRI — FINANCIAL HEALTH
+   ========================================= */
+
+.fri-financial-health {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  width: 100%;
+  color: var(--db-ink);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fri-financial-health *,
+.fri-financial-health *::before,
+.fri-financial-health *::after {
+  box-sizing: border-box;
+}
+
+.fri-financial-health h1,
+.fri-financial-health h2,
+.fri-financial-health h3,
+.fri-financial-health p {
+  margin: 0;
+}
+
+.fri-financial-health h1,
+.fri-financial-health h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.fri-financial-health h1 {
+  font-size: clamp(32px, 3vw, 43px);
+}
+
+.fri-financial-health h2 {
+  font-size: 26px;
+}
+
+.fri-financial-health h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fri-financial-health p {
+  color: var(--db-muted);
+}
+
+.fri-financial-health button,
+.fri-financial-health select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.fri-financial-health button {
+  cursor: pointer;
+}
+
+.fri-financial-health button:focus-visible,
+.fri-financial-health a:focus-visible,
+.fri-financial-health select:focus-visible {
+  outline: 2px solid var(--db-gold);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.fh-breadcrumb {
+  color: var(--db-muted);
+  font-size: 12px;
+}
+
+.fh-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.fh-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.fh-context strong {
+  font-weight: 600;
+  color: var(--db-ink);
+}
+
+.fh-context > span::before {
+  content: "·";
+  margin-right: 8px;
+  opacity: 0.7;
+}
+
+.fh-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fh-header-actions select {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--db-border);
+  background: var(--db-surface);
+  color: var(--db-ink);
+  border-radius: 7px;
+}
+
+.fri-financial-health .db-primary-button,
+.fri-financial-health .db-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fh-demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid var(--db-border);
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fh-demo-banner svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SHARED CARDS
+   ========================================= */
+
+.fh-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--db-surface);
+  border: 1px solid var(--db-border);
+  border-radius: 11px;
+  box-shadow: 0 2px 5px rgba(11, 31, 33, 0.025);
+}
+
+.fh-card-heading {
+  margin-bottom: 22px;
+}
+
+.fh-card-heading p {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.fh-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fh-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fh-section-title p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.fh-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   EXECUTIVE ASSESSMENT
+   ========================================= */
+
+.fh-executive {
+  overflow: hidden;
+  background: var(--db-summary);
+  color: #e9f0ee;
+  border: 1px solid rgba(173, 200, 194, 0.12);
+  border-radius: 12px;
+}
+
+.fh-executive-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 38px;
+  padding: 34px;
+}
+
+.fh-executive .fh-eyebrow {
+  color: var(--db-gold);
+  margin-bottom: 14px;
+}
+
+.fh-executive-copy h2 {
+  max-width: 800px;
+  color: #f4f6f3;
+  font-size: clamp(27px, 2.5vw, 36px);
+  line-height: 1.2;
+}
+
+.fh-executive-copy p {
+  color: #b8cdca;
+  font-size: 13px;
+  margin-top: 17px;
+  max-width: 690px;
+}
+
+.fh-executive-coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(190, 215, 210, 0.2);
+}
+
+.fh-executive-coverage > span {
+  font-size: 11px;
+  color: #b6c9c7;
+}
+
+.fh-coverage-value {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 48px;
+  line-height: 1.05;
+  color: #f1f3ef;
+  font-weight: 400;
+}
+
+.fh-coverage-value small {
+  font-size: 23px;
+  color: #b6c9c7;
+}
+
+.fh-coverage-track {
+  height: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  margin-top: 7px;
+}
+
+.fh-coverage-track > div {
+  height: 100%;
+  background: var(--db-gold);
+  border-radius: 4px;
+}
+
+.fh-executive-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(190, 215, 210, 0.15);
+}
+
+.fh-executive-bottom > div {
+  padding: 22px 25px;
+  border-right: 1px solid rgba(190, 215, 210, 0.15);
+}
+
+.fh-executive-bottom > div:last-child {
+  border-right: 0;
+}
+
+.fh-executive-bottom svg {
+  color: var(--db-gold);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.fh-executive-bottom strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fh-executive-bottom p {
+  color: #b4c9c6;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* =========================================
+   DIMENSION NAVIGATION
+   ========================================= */
+
+.fh-dimensions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--db-border);
+  background: var(--db-surface);
+  border-radius: 9px;
+}
+
+.fh-dimensions button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--db-muted);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fh-dimensions button:hover {
+  color: var(--db-ink);
+  background: var(--db-hover);
+}
+
+.fh-dimensions button.fh-dimension-active {
+  background: var(--db-teal-soft);
+  color: var(--db-teal);
+  font-weight: 600;
+  border-color: var(--db-border);
+}
+
+/* =========================================
+   FINANCIAL INDICATORS
+   ========================================= */
+
+.fh-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.fh-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px;
+}
+
+.fh-metric-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--db-muted);
+  min-height: 20px;
+}
+
+.fh-metric-top > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.fh-metric-top svg {
+  color: var(--db-teal);
+  flex-shrink: 0;
+}
+
+.fh-metric-value {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 2.6vw, 39px);
+  letter-spacing: -0.03em;
+  color: var(--db-ink);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.fh-change {
+  font-size: 11px;
+  color: var(--db-teal);
+  font-weight: 500;
+}
+
+.fh-metric-card p {
+  font-size: 12px;
+  flex: 1;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+
+.fh-metric-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--db-border);
+}
+
+.fh-metric-footer > span {
+  font-size: 10px;
+  color: var(--db-muted);
+}
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+.fh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--db-teal);
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fh-link:hover {
+  text-decoration: underline;
+}
+
+.fh-link svg {
+  flex-shrink: 0;
+}
+
+.fh-back {
+  margin-bottom: 12px;
+}
+
+.fh-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  color: var(--db-muted);
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+}
+
+.fh-icon-button:hover {
+  background: var(--db-hover);
+}
+
+/* =========================================
+   CHARTS
+   ========================================= */
+
+.fh-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 19px;
+}
+
+.fh-chart {
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+}
+
+.fh-chart-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.fh-chart-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+.fh-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.fh-dot-teal {
+  background: var(--db-teal);
+}
+
+.fh-dot-gold {
+  background: var(--db-gold);
+}
+
+.fh-dot-plum {
+  background: var(--db-plum);
+}
+
+.fh-dot-mist {
+  background: #a6c3bd;
+}
+
+.fh-bar-teal {
+  background: var(--db-teal);
+}
+
+.fh-bar-gold {
+  background: var(--db-gold);
+}
+
+.fh-bar-plum {
+  background: var(--db-plum);
+}
+
+.fh-bar-mist {
+  background: #a6c3bd;
+}
+
+/* Financial position */
+
+.fh-position-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--db-border);
+}
+
+.fh-position-block:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.fh-position-block > span {
+  color: var(--db-muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.fh-position-block > strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 31px;
+  line-height: 1.1;
+}
+
+.fh-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--db-border);
+  margin-top: 2px;
+}
+
+.fh-stacked-bar span {
+  height: 100%;
+}
+
+.fh-position-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.fh-position-line > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--db-muted);
+}
+
+.fh-position-line b {
+  color: var(--db-ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fh-unavailable-chart {
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--db-muted);
+}
+
+.fh-unavailable-chart strong {
+  font-size: 14px;
+  color: var(--db-ink);
+  font-weight: 500;
+}
+
+.fh-unavailable-chart p {
+  max-width: 330px;
+  font-size: 12px;
+}
+
+/* =========================================
+   FINANCIAL TABLE
+   ========================================= */
+
+#fh-indicator-table {
+  scroll-margin-top: 95px;
+}
+
+.fh-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.fh-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+.fh-table thead {
+  background: var(--db-sand);
+}
+
+.fh-table th {
+  padding: 13px 12px;
+  white-space: nowrap;
+  color: var(--db-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.fh-table td {
+  padding: 17px 12px;
+  border-bottom: 1px solid var(--db-border);
+  vertical-align: middle;
+}
+
+.fh-table td:first-child {
+  min-width: 150px;
+}
+
+.fh-table td strong {
+  font-weight: 600;
+}
+
+.fh-table td small {
+  display: block;
+  font-size: 10px;
+  color: var(--db-muted);
+  margin-top: 4px;
+}
+
+.fh-table tbody tr:hover {
+  background: var(--db-hover);
+}
+
+.fh-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================
+   STATUS & WARNINGS
+   ========================================= */
+
+.fh-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: var(--db-sand);
+  color: var(--db-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.fh-status-warning {
+  background: var(--db-warning-bg);
+  color: var(--db-attention);
+}
+
+.fh-status-ready {
+  background: var(--db-teal-soft);
+  color: var(--db-success);
+}
+
+.fh-warning-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--db-warning-bg);
+  color: var(--db-attention);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+}
+
+.fh-warning-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fh-warning-banner strong {
+  font-size: 13px;
+}
+
+.fh-warning-banner p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--db-ink);
+}
+
+/* =========================================
+   CALCULATION & SOURCE EVIDENCE
+   ========================================= */
+
+.fh-evidence-panel {
+  scroll-margin-top: 95px;
+  border-top: 3px solid var(--db-teal);
+}
+
+.fh-evidence-panel .fh-eyebrow {
+  color: var(--db-teal);
+  margin-bottom: 9px;
+}
+
+.fh-evidence-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--db-border);
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+}
+
+.fh-evidence-value > strong {
+  color: var(--db-teal);
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 45px;
+  line-height: 1.1;
+}
+
+.fh-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.fh-evidence-grid h3 {
+  margin-bottom: 9px;
+  margin-top: 19px;
+}
+
+.fh-evidence-grid h3:first-child {
+  margin-top: 0;
+}
+
+.fh-evidence-grid p {
+  font-size: 13px;
+}
+
+.fh-formula {
+  padding: 18px;
+  margin-top: 10px;
+  border: 1px solid var(--db-border);
+  background: var(--db-sand);
+  border-radius: 7px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.fh-source-list {
+  border-top: 1px solid var(--db-border);
+}
+
+.fh-source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--db-border);
+  padding: 15px 0;
+  font-size: 12px;
+}
+
+.fh-source-row > span {
+  color: var(--db-muted);
+}
+
+.fh-source-row > strong {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.fh-source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+  border-radius: 7px;
+  padding: 16px;
+  background: var(--db-teal-soft);
+}
+
+.fh-source-note svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+}
+
+.fh-source-note strong {
+  display: block;
+  font-size: 12px;
+}
+
+.fh-source-note p {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.fh-source-note small {
+  display: block;
+  color: var(--db-muted);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+/* =========================================
+   OBSERVATIONS & ASSESSMENT COVERAGE
+   ========================================= */
+
+.fh-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 19px;
+}
+
+.fh-observation {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 20px 0;
+  border-top: 1px solid var(--db-border);
+}
+
+.fh-observation > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--db-teal);
+}
+
+.fh-observation-warning > svg {
+  color: var(--db-attention);
+}
+
+.fh-observation strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fh-observation p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.fh-observation small {
+  display: block;
+  font-size: 11px;
+  color: var(--db-muted);
+  margin-top: 7px;
+}
+
+.fh-readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border);
+  margin-bottom: 23px;
+}
+
+.fh-readiness-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 19px 12px;
+  border-right: 1px solid var(--db-border);
+}
+
+.fh-readiness-grid > div:last-child {
+  border-right: 0;
+}
+
+.fh-readiness-grid strong {
+  font-size: 34px;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.fh-readiness-grid span {
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+.fh-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.fh-progress-label span {
+  color: var(--db-muted);
+}
+
+.fh-progress {
+  width: 100%;
+  height: 6px;
+  background: var(--db-border);
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.fh-progress > div {
+  height: 100%;
+  background: var(--db-teal);
+  transition: width 200ms ease;
+}
+
+.fh-coverage-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  margin-bottom: 22px;
+}
+
+.fh-coverage-note svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+}
+
+.fh-coverage-note p {
+  font-size: 11px;
+}
+
+.fh-manage-documents {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  padding: 12px;
+  color: var(--db-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fh-manage-documents:hover {
+  background: var(--db-hover);
+}
+
+/* =========================================
+   EMPTY WORKSPACE
+   ========================================= */
+
+.fh-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.fh-empty-state > h2 {
+  font-size: 33px;
+}
+
+.fh-empty-state > p {
+  max-width: 570px;
+}
+
+.fh-empty-icon {
+  width: 77px;
+  height: 77px;
+  border-radius: 18px;
+  background: var(--db-teal-soft);
+  border: 1px solid var(--db-border);
+  color: var(--db-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.fh-empty-requirements {
+  width: 100%;
+  max-width: 650px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.fh-requirement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--db-border);
+}
+
+.fh-requirement svg {
+  flex-shrink: 0;
+  color: var(--db-teal);
+}
+
+.fh-requirement > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.fh-requirement strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fh-requirement small {
+  display: block;
+  margin-top: 5px;
+  color: var(--db-muted);
+  font-size: 11px;
+}
+
+.fh-empty-note {
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+/* =========================================
+   SIDEBAR — ACTIVE DIAGNOSTIC
+   ========================================= */
+
+.fri-dashboard .db-subnavigation button[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: #c8a96a;
+  font-weight: 600;
+}
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+.db-dark .fri-financial-health {
+  color-scheme: dark;
+}
+
+.db-dark .fh-card {
+  box-shadow: none;
+}
+
+.db-dark .fh-dot-mist,
+.db-dark .fh-bar-mist {
+  background: #527e7a;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1300px) {
+  .fh-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fh-chart-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1050px) {
+  .fh-chart-grid,
+  .fh-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fh-table {
+    min-width: 720px;
+  }
+
+  .fh-executive-main {
+    gap: 24px;
+    padding: 27px;
+  }
+
+  .fh-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .fri-financial-health {
+    gap: 18px;
+  }
+
+  .fh-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fh-header-actions {
+    width: 100%;
+  }
+
+  .fh-header-actions a {
+    flex: 1;
+  }
+
+  .fh-executive-main {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 22px;
+  }
+
+  .fh-executive-coverage {
+    border-left: 0;
+    border-top: 1px solid rgba(190, 215, 210, 0.2);
+    padding-left: 0;
+    padding-top: 20px;
+  }
+
+  .fh-executive-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .fh-executive-bottom > div {
+    border-right: 0;
+    border-bottom: 1px solid rgba(190, 215, 210, 0.15);
+    padding: 20px 24px;
+  }
+
+  .fh-executive-bottom > div:last-child {
+    border-bottom: 0;
+  }
+
+  .fh-metrics-grid {
+    gap: 12px;
+  }
+
+  .fh-metric-card {
+    padding: 17px;
+  }
+
+  .fh-metric-value {
+    font-size: 30px;
+  }
+
+  .fh-metric-top > span {
+    font-size: 10px;
+  }
+
+  .fh-metric-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fh-card {
+    padding: 19px;
+  }
+
+  .fh-chart {
+    height: 240px;
+  }
+
+  .fh-dimensions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .fh-dimensions button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .fh-empty-state {
+    padding: 35px 18px;
+  }
+
+  .fh-empty-state > h2 {
+    font-size: 27px;
+  }
+
+  .fh-requirement {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 430px) {
+  .fh-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fh-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .fh-position-line {
+    flex-wrap: wrap;
+  }
+
+  .fh-readiness-grid > div {
+    padding: 16px 8px;
+  }
+
+  .fh-readiness-grid strong {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fri-financial-health * {
+    transition: none !important;
+  }
+}
