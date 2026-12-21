@@ -13,7 +13,7 @@ import {
 
 import Brand from "../../components/ui/Brand";
 
-// @ts-expect-error CSS assets are handled by the bundler.
+
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";

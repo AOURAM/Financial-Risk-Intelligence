@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -62,14 +62,15 @@ import "@fontsource/newsreader/500.css";
 import "./dashboard.css";
 
 type DashboardProps = {
-  section?: "overview" | "companies";
+  section?: "overview" | "companies" | "documents";
   renderContent?: (language: Language) => ReactNode;
 };
-
 export default function DashboardPage({
   section = "overview",
   renderContent,
 }: DashboardProps) {
+
+  const navigate = useNavigate();
   const [language, setLanguage] = useState<Language>(() => {
     try {
       return localStorage.getItem("fri-language") === "fr"
@@ -162,16 +163,25 @@ export default function DashboardPage({
     }
   }, [language, dark]);
 
-  const previewModule = (name: string) => {
-    setNotice(
-      t(
-        `${name} is not connected yet.`,
-        `${name} n'est pas encore connecté.`
-      )
+const previewModule = (name: string) => {
+  if (name === "Documents") {
+    navigate(
+      isFull
+        ? "/documents?preview=full"
+        : "/documents"
     );
 
     setMobileMenu(false);
-  };
+    return;
+  }
+
+  setNotice(
+    t(
+      `${name} is not connected yet.`,
+      `${name} n'est pas encore connecté.`
+    )
+  );
+};
 
   const scrollToAttention = () => {
     document
@@ -309,13 +319,16 @@ export default function DashboardPage({
             {t("Companies", "Entreprises")}
           </Link>
 
-          <button
-            className="db-nav-item"
-            onClick={() => previewModule("Documents")}
-          >
-            <FolderOpen size={18} />
-            Documents
-          </button>
+<Link
+  to={isFull ? "/documents?preview=full" : "/documents"}
+  className={`db-nav-item ${
+    section === "documents" ? "db-nav-active" : ""
+  }`}
+  onClick={() => setMobileMenu(false)}
+>
+  <FolderOpen size={18} />
+  Documents
+</Link>
 
           <div className="db-nav-heading">
             {t(
@@ -456,15 +469,22 @@ export default function DashboardPage({
           </div>
 
           <div className="db-header-actions">
-            <button
-              className="db-primary-button db-upload-button"
-              onClick={() => previewModule("Documents")}
-            >
-              <Upload size={16} />
-              <span>
-                {t("Upload documents", "Importer des documents")}
-              </span>
-            </button>
+<button
+  className="db-primary-button db-upload-button"
+  onClick={() =>
+    navigate(
+      isFull
+        ? "/documents?preview=full&upload=1"
+        : "/documents?upload=1"
+    )
+  }
+>
+  <Upload size={16} />
+
+  <span>
+    {t("Upload documents", "Importer des documents")}
+  </span>
+</button>
 
             <button
               className="db-icon-button"

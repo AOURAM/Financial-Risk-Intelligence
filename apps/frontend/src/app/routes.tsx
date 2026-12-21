@@ -5,6 +5,7 @@ import SignUpPage from "../features/authentication/SignUpPage";
 import OnboardingPage from "../features/onboarding/OnboardingPage";
 import DashboardPage from "../features/dashboard/DashboardPage";
 import CompaniesPage from "../features/companies/CompaniesPage";
+import DocumentsPage from "../features/documents/DocumentsPage";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -14,6 +15,7 @@ export default function AppRoutes() {
       <Route path="/onboarding" element={<OnboardingPage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/companies" element={<CompaniesPage />} />
+      <Route path="/documents" element={<DocumentsPage />} />
     </Routes>
   );
 }

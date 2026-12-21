@@ -1,4 +1,6 @@
 
+/// <reference types="vite/client" />
+
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 

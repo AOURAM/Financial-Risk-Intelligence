@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Brand from "../../../components/ui/Brand";
+// @ts-ignore: The bundler handles CSS side-effect imports.
 import "../authentication.css";
 
 interface AuthLayoutProps {
