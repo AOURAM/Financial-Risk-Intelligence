@@ -12,6 +12,7 @@ import DocumentsPage from "../features/documents/DocumentsPage";
 import FinancialHealthPage from "../features/diagnostics/financial-health/FinancialHealthPage";
 import CreditRiskPage from "../features/diagnostics/credit-risk/CreditRiskPage";
 import FraudDetectionPage from "../features/diagnostics/fraud-detection/FraudDetectionPage";
+import CashFlowPage from "../features/diagnostics/cash-flow/CashFlowPage";
 
 export default function AppRoutes() {
   return (
@@ -43,6 +44,11 @@ export default function AppRoutes() {
       <Route
         path="/diagnostics/fraud-detection"
         element={<FraudDetectionPage />}
+      />
+
+      <Route
+        path="/diagnostics/cash-flow"
+        element={<CashFlowPage />}
       />
     </Routes>
   );
