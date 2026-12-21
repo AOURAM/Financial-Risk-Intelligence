@@ -67,7 +67,8 @@ type DashboardProps = {
     | "companies"
     | "documents"
     | "financial-health"
-    | "credit-risk";
+    | "credit-risk"
+    | "fraud-detection";
 
   renderContent?: (language: Language) => ReactNode;
 };
@@ -375,7 +376,8 @@ const previewModule = (name: string) => {
         onClick={() => {
           if (
             diagnostic.id === "financial-health" ||
-            diagnostic.id === "credit-risk"
+            diagnostic.id === "credit-risk" ||
+            diagnostic.id === "fraud-detection"
           ) {
             const query = isFull
               ? "?preview=full"

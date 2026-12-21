@@ -1,0 +1,918 @@
+/* =========================================
+   FRI — FRAUD & ANOMALY REVIEW
+   ========================================= */
+
+.fri-fraud {
+  --fd-critical: #8f2f3a;
+  --fd-attention: #9a5b13;
+  --fd-success: #2d6a57;
+  --fd-info: #2f5f8f;
+
+  --fd-critical-bg: #f9eded;
+  --fd-attention-bg: #fbf4e5;
+  --fd-success-bg: #ebf4ee;
+  --fd-info-bg: #edf2f7;
+
+  width: 100%;
+  min-width: 0;
+
+  animation: fd-appear 300ms ease-out;
+}
+
+@keyframes fd-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.fd-subtitle {
+  margin-top: 11px !important;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.fd-demo-banner {
+  flex-wrap: wrap;
+}
+
+.fd-demo-banner .fh-link {
+  margin-left: auto;
+}
+
+.fd-empty-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================
+   EXECUTIVE ASSESSMENT
+   ========================================= */
+
+.fd-executive-main {
+  padding: 34px;
+}
+
+.fd-executive-main h2 {
+  max-width: 850px;
+}
+
+.fd-executive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fd-executive-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.fd-executive-stats > div:last-child {
+  border-right: 0;
+}
+
+.fd-executive-stats span {
+  font-size: 12px;
+  color: #b8cdca;
+}
+
+.fd-executive-stats strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+  color: #f0f4ef;
+}
+
+.fd-method-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 19px 26px;
+  background: rgba(0, 0, 0, 0.13);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fd-method-note svg {
+  color: var(--db-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fd-method-note p {
+  color: #c2d3d0;
+  font-size: 12px;
+  flex: 1;
+}
+
+.fd-method-note a {
+  color: var(--db-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================================
+   COMPACT PRIORITY CARDS — UPDATED
+   ========================================= */
+
+.fd-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fd-priority-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--db-border);
+  border-top: 3px solid currentColor;
+}
+
+.fd-high-card {
+  background: var(--fd-critical-bg);
+  color: var(--fd-critical);
+}
+
+.fd-medium-card {
+  background: var(--fd-attention-bg);
+  color: var(--fd-attention);
+}
+
+.fd-resolved-card {
+  background: var(--fd-success-bg);
+  color: var(--fd-success);
+}
+
+.fd-priority-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 24px;
+}
+
+.fd-priority-heading > svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.fd-priority-card > strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.fd-priority-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--db-muted);
+  flex: 1;
+}
+
+.fd-priority-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 0;
+  margin-top: 2px;
+}
+
+.fd-priority-card button:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   COVERAGE STRIP
+   ========================================= */
+
+.fd-coverage-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 19px;
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  background: var(--db-surface);
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.fd-coverage-strip b {
+  color: var(--db-ink);
+  font-size: 17px;
+  margin-right: 3px;
+}
+
+/* =========================================
+   DIMENSION NAVIGATION
+   ========================================= */
+
+.fd-dimension-card {
+  padding-bottom: 14px;
+}
+
+.fd-dimension-card .fh-dimensions {
+  border: 0;
+  padding: 0;
+}
+
+/* =========================================
+   ANALYTICAL CHARTS
+   ========================================= */
+
+.fd-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.fd-chart {
+  width: 100%;
+  min-width: 0;
+  height: 255px;
+}
+
+.fd-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.fd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+.fd-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fd-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.fd-dot-teal {
+  background: var(--db-teal);
+}
+
+.fd-dot-gold {
+  background: var(--db-gold);
+}
+
+.fd-dot-critical {
+  background: var(--fd-critical);
+}
+
+.fd-chart-note {
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 10px !important;
+}
+
+/* =========================================
+   DIMENSION COVERAGE CHART
+   ========================================= */
+
+.fd-dimension-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.fd-dimension-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fd-dimension-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fd-dimension-label button {
+  border: 0;
+  background: transparent;
+  color: var(--db-ink);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  padding: 0;
+}
+
+.fd-dimension-label button:hover {
+  color: var(--db-teal);
+  text-decoration: underline;
+}
+
+.fd-dimension-label > span {
+  color: var(--db-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fd-dimension-track {
+  height: 7px;
+  background: var(--db-sand);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fd-dimension-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 250ms ease;
+}
+
+.fd-color-statements {
+  background: var(--db-teal);
+}
+
+.fd-color-transactions {
+  background: var(--fd-critical);
+}
+
+.fd-color-revenue {
+  background: var(--db-gold);
+}
+
+.fd-color-suppliers {
+  background: var(--db-plum);
+}
+
+.fd-color-banking {
+  background: var(--fd-info);
+}
+
+.fd-color-controls {
+  background: var(--db-muted);
+}
+
+.fd-dimension-row > small {
+  font-size: 10px;
+  color: var(--db-muted);
+}
+
+/* =========================================
+   FINANCIAL CONSISTENCY
+   ========================================= */
+
+.fd-revenue-kpi {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.fd-revenue-kpi strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--fd-attention);
+  font-weight: 400;
+}
+
+.fd-revenue-kpi span {
+  color: var(--db-muted);
+  font-size: 12px;
+  max-width: 170px;
+}
+
+/* =========================================
+   INVESTIGATION QUEUE
+   ========================================= */
+
+#fd-queue,
+#fd-evidence {
+  scroll-margin-top: 100px;
+}
+
+.fd-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  background: var(--db-surface);
+  padding: 10px 13px;
+  color: var(--db-muted);
+}
+
+.fd-search:focus-within {
+  border-color: var(--db-teal);
+}
+
+.fd-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--db-ink);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.fd-select {
+  padding: 10px 13px;
+  min-height: 40px;
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  background: var(--db-surface);
+  color: var(--db-ink);
+  font-size: 12px !important;
+}
+
+.fd-table {
+  min-width: 780px;
+}
+
+.fd-table-id {
+  font-size: 11px;
+  color: var(--db-muted);
+  white-space: nowrap;
+}
+
+.fd-table-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PRIORITY AND STATUS BADGES
+   ========================================= */
+
+.fd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fd-high {
+  background: var(--fd-critical-bg);
+  color: var(--fd-critical);
+}
+
+.fd-medium,
+.fd-status-review {
+  background: var(--fd-attention-bg);
+  color: var(--fd-attention);
+}
+
+.fd-quality,
+.fd-status-open {
+  background: var(--fd-info-bg);
+  color: var(--fd-info);
+}
+
+.fd-status-resolved {
+  background: var(--fd-success-bg);
+  color: var(--fd-success);
+}
+
+/* =========================================
+   INVESTIGATION DETAIL PANEL
+   ========================================= */
+
+.fd-detail-panel {
+  border-top: 3px solid var(--fd-critical);
+  scroll-margin-top: 100px;
+}
+
+.fd-detail-title {
+  margin: 15px 0 10px !important;
+}
+
+.fd-detail-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--db-sand);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.fd-detail-amount span {
+  color: var(--db-muted);
+  font-size: 12px;
+}
+
+.fd-detail-amount strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 35px;
+  font-weight: 400;
+}
+
+.fd-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fd-detail-grid article {
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  padding: 19px;
+}
+
+.fd-detail-grid p {
+  margin-top: 9px !important;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   FLAGGED PAYMENT COMPARISON
+   ========================================= */
+
+.fd-payment-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.fd-payment-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  background: var(--fd-critical-bg);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+}
+
+.fd-payment-pair span {
+  color: var(--fd-critical);
+  font-size: 12px;
+}
+
+.fd-payment-pair strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--fd-critical);
+}
+
+.fd-payment-pair small {
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+/* =========================================
+   RECOMMENDED VERIFICATION
+   ========================================= */
+
+.fd-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px;
+  background: var(--db-teal-soft);
+  border-radius: 8px;
+  color: var(--db-teal);
+  margin-top: 22px;
+}
+
+.fd-recommendation > svg {
+  flex-shrink: 0;
+}
+
+.fd-recommendation p {
+  margin-top: 7px !important;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   REVIEWER NOTES
+   ========================================= */
+
+.fd-review-form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fd-review-form textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  background: var(--db-surface);
+  color: var(--db-ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.fd-review-form textarea:focus-visible {
+  outline: 2px solid var(--db-gold);
+  outline-offset: 2px;
+}
+
+.fd-review-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fd-notice {
+  font-size: 12px;
+}
+
+/* =========================================
+   SUPPORTING EVIDENCE CHECKLIST
+   ========================================= */
+
+.fd-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fd-evidence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+}
+
+.fd-evidence-item > svg {
+  color: var(--db-teal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fd-evidence-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fd-evidence-item strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fd-evidence-status {
+  font-size: 11px;
+}
+
+.fd-evidence-available {
+  color: var(--fd-success);
+}
+
+.fd-evidence-pending {
+  color: var(--fd-attention);
+}
+
+.fd-evidence-missing {
+  color: var(--db-muted);
+}
+
+/* =========================================
+   UNAVAILABLE DATA STATE
+   ========================================= */
+
+.fd-unavailable {
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--db-muted);
+  gap: 13px;
+}
+
+.fd-unavailable strong {
+  color: var(--db-ink);
+}
+
+.fd-unavailable p {
+  max-width: 350px;
+  font-size: 12px;
+}
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+.db-dark .fri-fraud {
+  --fd-critical: #d58b99;
+  --fd-attention: #d6b16e;
+  --fd-success: #78baa3;
+  --fd-info: #88b4d7;
+
+  --fd-critical-bg: #2d222a;
+  --fd-attention-bg: #2e2920;
+  --fd-success-bg: #16312e;
+  --fd-info-bg: #1d2c38;
+}
+
+/* =========================================
+   RESPONSIVE — LARGE TABLETS
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .fd-evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fd-executive-stats > div {
+    padding: 22px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — TABLETS
+   ========================================= */
+
+@media (max-width: 1050px) {
+  .fd-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 760px) {
+  .fd-priority-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .fd-priority-card {
+    padding: 15px 18px;
+  }
+
+  .fd-priority-card > strong {
+    font-size: 34px;
+  }
+
+  .fd-executive-main {
+    padding: 24px;
+  }
+
+  .fd-executive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fd-executive-stats > div {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .fd-executive-stats > div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .fd-executive-stats strong {
+    font-size: 30px;
+  }
+
+  .fd-method-note {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .fd-method-note a {
+    margin-left: 27px;
+  }
+
+  .fd-detail-grid,
+  .fd-payment-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-heading-row {
+    flex-wrap: wrap;
+  }
+
+  .fd-chart {
+    height: 230px;
+  }
+
+  .fd-coverage-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .fd-demo-banner .fh-link {
+    margin-left: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+  .fd-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-filter-bar > * {
+    width: 100%;
+  }
+
+  .fd-priority-card {
+    padding: 14px 16px;
+  }
+
+  .fd-review-actions {
+    justify-content: stretch;
+  }
+
+  .fd-review-actions > * {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .fri-fraud {
+    animation: none;
+  }
+
+  .fd-dimension-fill {
+    transition: none;
+  }
+}
