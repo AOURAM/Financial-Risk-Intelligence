@@ -1,14 +1,14 @@
 /* Authentication page */
 
 .auth-page {
-  --auth-ink: #1d1724;
-  --auth-white: #ffffff;
-  --auth-gold: #d9b783;
-  --auth-gold-hover: #c9a46d;
-  --auth-teal: #0e6f73;
-  --auth-muted: #5b5661;
-  --auth-border: #e4dfd6;
-  --auth-copper: #b44420;
+  --auth-ink: var(--fri-ink);
+  --auth-white: var(--fri-white);
+  --auth-gold: var(--fri-gold);
+  --auth-gold-hover: var(--fri-gold-hover);
+  --auth-teal: var(--fri-teal);
+  --auth-muted: var(--fri-muted);
+  --auth-border: var(--fri-border);
+  --auth-copper: var(--fri-copper);
 
   min-height: 100vh;
   display: flex;
@@ -54,7 +54,7 @@
 
   background-image: radial-gradient(
     circle,
-    rgba(217, 183, 131, 0.6) 1px,
+    rgba(200, 169, 106, 0.6) 1px,
     transparent 1px
   );
 
@@ -79,7 +79,7 @@
   background: #ffffff;
   border: 1px solid var(--auth-border);
   border-radius: 12px;
-  box-shadow: 0 20px 70px rgba(29, 23, 36, 0.06);
+  box-shadow: 0 20px 70px rgba(11, 31, 33, 0.06);
 
   animation: auth-enter 0.65s ease-out both;
 }
@@ -164,7 +164,7 @@
 
 .auth-field input:focus {
   border-color: var(--auth-gold-hover);
-  box-shadow: 0 0 0 3px rgba(217, 183, 131, 0.2);
+  box-shadow: 0 0 0 3px rgba(200, 169, 106, 0.2);
 }
 
 .auth-field input::placeholder {
@@ -316,8 +316,8 @@
   margin: 0;
   border-left: 3px solid var(--auth-copper);
   border-radius: 4px;
-  background: #fbf0ec;
-  color: #8a3317;
+  background: #f8e9eb;
+  color: #8f2f3a;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -367,3 +367,4 @@
     transform: none;
   }
 }
+.auth-page h1, .auth-page h2 { font-family: "Newsreader", Georgia, serif; font-weight: 500; }

@@ -1,14 +1,14 @@
 
 .ob-page {
-  --ob-white: #ffffff;
-  --ob-ink: #1d1724;
-  --ob-teal: #0e6f73;
-  --ob-gold: #d9b783;
-  --ob-gold-hover: #c9a46d;
-  --ob-sand: #f7f3ec;
-  --ob-border: #dfdedc;
-  --ob-muted: #65616a;
-  --ob-error: #b44420;
+  --ob-white: var(--fri-white);
+  --ob-ink: var(--fri-ink);
+  --ob-teal: var(--fri-teal);
+  --ob-gold: var(--fri-gold);
+  --ob-gold-hover: var(--fri-gold-hover);
+  --ob-sand: var(--fri-sand);
+  --ob-border: var(--fri-border);
+  --ob-muted: var(--fri-muted);
+  --ob-error: var(--fri-copper);
 
   min-height: 100vh;
   width: 100%;
@@ -39,7 +39,7 @@
 
 .ob-page button:focus-visible,
 .ob-page a:focus-visible {
-  outline: 3px solid rgba(14, 111, 115, 0.35);
+  outline: 3px solid rgba(20, 89, 90, 0.35);
   outline-offset: 4px;
 }
 
@@ -275,7 +275,7 @@
 
 .ob-page .ob-input:focus {
   border-color: var(--ob-teal);
-  box-shadow: 0 0 0 3px rgba(14, 111, 115, 0.12);
+  box-shadow: 0 0 0 3px rgba(20, 89, 90, 0.12);
 }
 
 .ob-page .ob-input:disabled {
@@ -359,7 +359,7 @@
 }
 
 .ob-choice:focus-within {
-  outline: 3px solid rgba(14, 111, 115, 0.18);
+  outline: 3px solid rgba(20, 89, 90, 0.18);
   outline-offset: 2px;
 }
 
@@ -445,8 +445,8 @@
   align-items: center;
   gap: 10px;
   padding: 13px 16px;
-  background: #fff4ef;
-  border: 1px solid #edc7b8;
+  background: #f8e9eb;
+  border: 1px solid #e5c7cb;
   border-radius: 8px;
   color: var(--ob-error);
   font-size: 14px;
@@ -678,3 +678,6 @@
     transition-duration: 0.01ms;
   }
 }
+
+.ob-page h1, .ob-page h2 { font-family: "Newsreader", Georgia, serif; font-weight: 500; }
+.ob-page input, .ob-page select, .ob-page button, .ob-page label { font-family: "Inter", Arial, sans-serif; }

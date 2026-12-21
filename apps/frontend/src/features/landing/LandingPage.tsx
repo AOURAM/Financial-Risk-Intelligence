@@ -1,18 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowDown,
-  FileText,
-  CheckCircle2,
-  AlertCircle,
-  ShieldCheck,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, ArrowDown, FileText, CheckCircle2, AlertCircle, ShieldCheck, Layers } from "lucide-react";
 
 import Brand from "../../components/ui/Brand";
-
 
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -22,155 +13,7 @@ import "@fontsource/newsreader/500.css";
 
 import "./landing.css";
 
-interface RevealProps {
-  children: ReactNode;
-  className?: string;
-}
-
-function Reveal({ children, className }: RevealProps) {
-  const reducedMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={
-        reducedMotion ? false : { opacity: 0, y: 35 }
-      }
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.8,
-        ease: "easeOut",
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-interface AnimatedBarProps {
-  value: number;
-  color?: string;
-}
-
-function AnimatedBar({
-  value,
-  color = "#0E6F73",
-}: AnimatedBarProps) {
-  const reducedMotion = useReducedMotion();
-
-  return (
-    <div className="fri-bar-track">
-      <motion.div
-        className="fri-bar-fill"
-        style={{ backgroundColor: color }}
-        initial={{ width: reducedMotion ? `${value}%` : "0%" }}
-        whileInView={{ width: `${value}%` }}
-        viewport={{ once: true }}
-        transition={{
-          duration: reducedMotion ? 0 : 1.2,
-          ease: "easeOut",
-        }}
-      />
-    </div>
-  );
-}
-
-interface DiagnosticProps {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  children: ReactNode;
-  reverse?: boolean;
-}
-
-function DiagnosticSection({
-  id,
-  category,
-  title,
-  description,
-  children,
-  reverse = false,
-}: DiagnosticProps) {
-  return (
-    <section
-      id={id}
-      className={`fri-diagnostic-section ${
-        reverse ? "fri-reverse" : ""
-      }`}
-    >
-      <div className="fri-container fri-diagnostic-grid">
-        <Reveal className="fri-diagnostic-copy">
-          <span className="fri-eyebrow">{category}</span>
-          <h2>{title}</h2>
-          <p>{description}</p>
-
-          <a href="#report" className="fri-inline-link">
-            Explore the review
-            <ArrowRight size={16} />
-          </a>
-        </Reveal>
-
-        <Reveal className="fri-visual-panel">
-          <div className="fri-visual-header">
-            <span>Meridian Industrial Supply</span>
-            <span className="fri-demo-label">
-              Fictional data
-            </span>
-          </div>
-
-          {children}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function ParticleField() {
-  const reducedMotion = useReducedMotion();
-
-  return (
-    <div className="fri-particle-field" aria-hidden="true">
-      {Array.from({ length: 180 }, (_, index) => {
-        const row = Math.floor(index / 30);
-        const column = index % 30;
-
-        return (
-          <motion.i
-            key={index}
-            className="fri-particle"
-            style={{
-              left: `${3 + column * 3.2}%`,
-              top: `${20 + row * 12}%`,
-              backgroundColor:
-                index % 7 === 0 ? "#B44420" : "#0E6F73",
-              opacity: 0.15 + (index % 5) * 0.08,
-            }}
-            animate={
-              reducedMotion
-                ? undefined
-                : {
-                    y: [
-                      0,
-                      Math.sin(column * 0.3 + row) * 25,
-                      0,
-                    ],
-                  }
-            }
-            transition={{
-              duration: 4 + (index % 4),
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: (column % 8) * 0.12,
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
+import { Reveal, AnimatedBar, DiagnosticSection, ParticleField } from "./components/LandingVisuals";
 export default function LandingPage() {
   const reducedMotion = useReducedMotion();
 
@@ -473,7 +316,7 @@ export default function LandingPage() {
                 x2="380"
                 y1={y}
                 y2={y}
-                stroke="#E4DFD6"
+                stroke="#dfe4e1"
                 strokeDasharray="4 4"
               />
             ))}
@@ -484,7 +327,7 @@ export default function LandingPage() {
                 cx={x}
                 cy={y}
                 r={index > 14 ? 6 : 4}
-                fill={index > 14 ? "#B44420" : "#0E6F73"}
+                fill={index > 14 ? "#8f2f3a" : "#14595a"}
                 initial={{ opacity: reducedMotion ? 1 : 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
@@ -533,23 +376,23 @@ export default function LandingPage() {
               width="9"
               height="122.4"
               rx="3"
-              fill="#0E6F73"
+              fill="#14595a"
             />
 
             {[
               {
                 path: "M24 68 C180 68 210 36 330 36",
-                color: "#B44420",
+                color: "#8f2f3a",
                 width: 56,
               },
               {
                 path: "M24 110 C180 110 210 106 330 106",
-                color: "#D4A264",
+                color: "#c8a96a",
                 width: 28,
               },
               {
                 path: "M24 143.2 C180 143.2 210 166 330 166",
-                color: "#0E6F73",
+                color: "#14595a",
                 width: 38.4,
               },
             ].map((flow, index) => (
@@ -572,7 +415,7 @@ export default function LandingPage() {
               />
             ))}
 
-            <g fontSize="11" fill="#1D1724">
+            <g fontSize="11" fill="#0b1f21">
               <text x="337" y="32">Investing</text>
               <text x="337" y="47">2.80M</text>
 

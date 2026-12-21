@@ -1,15 +1,15 @@
 /* Brand and global layout */
 
 .fri-experience {
-  --fri-ink: #1d1724;
-  --fri-teal: #0e6f73;
+  --fri-ink: #0b1f21;
+  --fri-teal: #14595a;
   --fri-ivory: #ffffff;
-  --fri-gold: #d9b783;
-  --fri-gold-hover: #c9a46d;
-  --fri-sand: #f7f3ec;
-  --fri-copper: #b44420;
-  --fri-muted: #5b5661;
-  --fri-border: #e4dfd6;
+  --fri-gold: #c8a96a;
+  --fri-gold-hover: #b99a5b;
+  --fri-sand: #f5f3ee;
+  --fri-copper: #8f2f3a;
+  --fri-muted: #5b6863;
+  --fri-border: #dfe4e1;
 
   background: var(--fri-ivory);
   color: var(--fri-ink);
@@ -345,7 +345,7 @@
   padding: 28px;
   border: 1px solid var(--fri-border);
   border-radius: 12px;
-  box-shadow: 0 20px 70px rgba(29, 23, 36, 0.04);
+  box-shadow: 0 20px 70px rgba(11, 31, 33, 0.04);
 }
 
 .fri-visual-header {
@@ -499,7 +499,7 @@
 .fri-bar-track {
   height: 8px;
   border-radius: 5px;
-  background: #eae7e2;
+  background: #e3e6e3;
   overflow: hidden;
 }
 
@@ -551,8 +551,8 @@
   gap: 10px;
   margin-top: 22px;
   padding: 14px;
-  background: #fbf0ec;
-  color: #8a3317;
+  background: #f8e9eb;
+  color: #8f2f3a;
   font-size: 12px;
   line-height: 1.6;
   border-radius: 6px;
@@ -603,7 +603,7 @@
   background: #ffffff;
   border: 1px solid var(--fri-border);
   border-radius: 10px;
-  box-shadow: 0 20px 60px rgba(29, 23, 36, 0.05);
+  box-shadow: 0 20px 60px rgba(11, 31, 33, 0.05);
 }
 
 .fri-report-header {
@@ -660,8 +660,8 @@
 /* Final call to action */
 
 .fri-final-section {
-  background: #f1e8d9;
-  border-block: 1px solid #e8dcc9;
+  background: #f6efdf;
+  border-block: 1px solid #e0d3b8;
   padding: 100px 0;
 }
 

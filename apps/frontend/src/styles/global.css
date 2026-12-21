@@ -1,14 +1,20 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/500.css";
+
 :root {
   /* Brand colors */
   --fri-white: #ffffff;
-  --fri-ink: #1d1724;
-  --fri-gold: #d9b783;
-  --fri-gold-hover: #c9a46d;
-  --fri-teal: #0e6f73;
-  --fri-sand: #f7f3ec;
-  --fri-copper: #b44420;
-  --fri-muted: #5b5661;
-  --fri-border: #e4dfd6;
+  --fri-ink: #0b1f21;
+  --fri-gold: #c8a96a;
+  --fri-gold-hover: #b99a5b;
+  --fri-teal: #14595a;
+  --fri-sand: #f5f3ee;
+  --fri-copper: #8f2f3a;
+  --fri-muted: #5b6863;
+  --fri-border: #dfe4e1;
 
   font-family: "Inter", Arial, sans-serif;
   color: var(--fri-ink);
@@ -130,3 +136,6 @@ button {
     scroll-behavior: auto;
   }
 }
+.fri-geometric-logo { width: 46px; height: 46px; }
+.fri-brand-wordmark { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 27px; }
+@media (max-width: 540px) { .fri-geometric-logo { width: 37px; height: 37px; } .fri-brand-wordmark { font-size: 23px; } }
