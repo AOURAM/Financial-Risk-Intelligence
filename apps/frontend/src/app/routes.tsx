@@ -10,6 +10,7 @@ import CompaniesPage from "../features/companies/CompaniesPage";
 import DocumentsPage from "../features/documents/DocumentsPage";
 
 import FinancialHealthPage from "../features/diagnostics/financial-health/FinancialHealthPage";
+import CreditRiskPage from "../features/diagnostics/credit-risk/CreditRiskPage";
 
 export default function AppRoutes() {
   return (
@@ -31,6 +32,11 @@ export default function AppRoutes() {
       <Route
         path="/diagnostics/financial-health"
         element={<FinancialHealthPage />}
+      />
+
+      <Route
+        path="/diagnostics/credit-risk"
+        element={<CreditRiskPage />}
       />
     </Routes>
   );

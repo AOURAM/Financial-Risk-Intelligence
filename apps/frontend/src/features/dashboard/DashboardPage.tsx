@@ -66,7 +66,8 @@ type DashboardProps = {
     | "overview"
     | "companies"
     | "documents"
-    | "financial-health";
+    | "financial-health"
+    | "credit-risk";
 
   renderContent?: (language: Language) => ReactNode;
 };
@@ -362,34 +363,43 @@ const previewModule = (name: string) => {
 
 {diagnosticsOpen && (
   <div className="db-subnavigation">
-    {diagnostics.map((diagnostic) => (
+
+    {diagnostics.map(diagnostic => (
       <button
         key={diagnostic.id}
         aria-current={
-          section === "financial-health" &&
-          diagnostic.id === "financial-health"
+          section === diagnostic.id
             ? "page"
             : undefined
         }
         onClick={() => {
-          if (diagnostic.id === "financial-health") {
+          if (
+            diagnostic.id === "financial-health" ||
+            diagnostic.id === "credit-risk"
+          ) {
             const query = isFull
               ? "?preview=full"
               : isPartial
                 ? "?preview=partial"
                 : "";
 
-            navigate(`/diagnostics/financial-health${query}`);
+            navigate(
+              `/diagnostics/${diagnostic.id}${query}`
+            );
+
             setMobileMenu(false);
             return;
           }
 
-          previewModule(diagnostic.title[language]);
+          previewModule(
+            diagnostic.title[language]
+          );
         }}
       >
         {diagnostic.title[language]}
       </button>
     ))}
+
   </div>
 )}
 

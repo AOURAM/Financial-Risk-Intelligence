@@ -1,0 +1,332 @@
+/* =========================================
+   FRI — CREDIT RISK
+   ========================================= */
+
+.fri-credit-risk {
+  min-width: 0;
+  width: 100%;
+  animation: cr-appear 300ms ease-out;
+}
+
+@keyframes cr-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page header */
+
+.cr-page-description {
+  margin-top: 10px !important;
+  max-width: 700px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cr-demo-banner {
+  flex-wrap: wrap;
+}
+
+.cr-demo-banner .fh-link {
+  margin-left: auto;
+}
+
+/* Executive summary */
+
+.cr-executive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cr-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid rgba(200, 220, 217, 0.28);
+  border-radius: 7px;
+  text-decoration: none;
+  color: #e9f0ee;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease;
+}
+
+.cr-outline-button:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+/* Repayment chart */
+
+.cr-repayment-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--db-border);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.cr-repayment-values > div,
+.cr-portfolio-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cr-repayment-values span,
+.cr-portfolio-summary span {
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.cr-repayment-values strong,
+.cr-portfolio-summary strong,
+.cr-capital-total strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--db-ink);
+  overflow-wrap: anywhere;
+}
+
+.cr-chart-note {
+  margin-top: 14px !important;
+  font-size: 11px;
+}
+
+/* Capital structure */
+
+.cr-capital-bar {
+  height: 12px;
+  margin: 22px 0;
+  border-radius: 4px;
+}
+
+.cr-capital-line {
+  padding: 12px 0;
+}
+
+.cr-capital-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 1px solid var(--db-border);
+}
+
+.cr-capital-total span {
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+/* Debt portfolio */
+
+.cr-portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border);
+  margin-bottom: 24px;
+}
+
+.cr-portfolio-summary > div {
+  padding: 20px;
+  border-right: 1px solid var(--db-border);
+}
+
+.cr-portfolio-summary > div:first-child {
+  padding-left: 0;
+}
+
+.cr-portfolio-summary > div:last-child {
+  border-right: 0;
+}
+
+.cr-maturities {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 25px 0 35px;
+}
+
+.cr-maturities h3 {
+  margin-bottom: 5px;
+}
+
+.cr-maturity-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 125px;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+}
+
+.cr-maturity-row > span {
+  color: var(--db-muted);
+}
+
+.cr-maturity-row > strong {
+  font-weight: 600;
+  text-align: right;
+}
+
+.cr-maturity-track {
+  width: 100%;
+  height: 10px;
+  background: var(--db-sand);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cr-maturity-track > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--db-teal);
+  transition: width 300ms ease;
+}
+
+#cr-assessment {
+  scroll-margin-top: 100px;
+}
+
+/* Empty state */
+
+.cr-empty {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+  padding: 50px 25px;
+}
+
+.cr-empty-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  color: var(--db-teal);
+  background: var(--db-teal-soft);
+  border: 1px solid var(--db-border);
+}
+
+.cr-empty h2 {
+  font-size: 32px;
+}
+
+.cr-empty > p {
+  max-width: 540px;
+  line-height: 1.8;
+}
+
+.cr-empty > small {
+  max-width: 520px;
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.cr-empty-documents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: left;
+  width: min(100%, 580px);
+  gap: 10px;
+  margin: 7px 0;
+}
+
+.cr-empty-documents > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  font-size: 12px;
+  border: 1px solid var(--db-border);
+  background: var(--db-sand);
+  border-radius: 7px;
+}
+
+.cr-empty-documents svg {
+  color: var(--db-teal);
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .cr-demo-banner .fh-link {
+    margin-left: 0;
+  }
+
+  .cr-maturity-row {
+    grid-template-columns: 75px minmax(0, 1fr) 100px;
+    gap: 9px;
+    font-size: 11px;
+  }
+
+  .cr-portfolio-summary > div {
+    padding: 14px 10px;
+  }
+
+  .cr-portfolio-summary strong,
+  .cr-repayment-values strong {
+    font-size: 24px;
+  }
+
+  .cr-empty {
+    padding: 35px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cr-empty-documents {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-portfolio-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .cr-portfolio-summary > div {
+    padding: 15px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--db-border);
+  }
+
+  .cr-portfolio-summary > div:last-child {
+    border-bottom: 0;
+  }
+
+  .cr-executive-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fri-credit-risk {
+    animation: none;
+  }
+
+  .cr-maturity-track > div {
+    transition: none;
+  }
+}
