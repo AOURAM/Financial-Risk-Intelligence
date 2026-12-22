@@ -222,10 +222,9 @@ export default function Sidebar({ context }: { context: WorkspaceContext }) {
 
           <button
             title={t("Reports", "Rapports")} aria-label={t("Reports", "Rapports")}
-            className="db-nav-item"
-            onClick={() =>
-              previewModule(t("Reports", "Rapports"))
-            }
+            aria-current={section === "reports" ? "page" : undefined}
+            className={`db-nav-item ${section === "reports" ? "db-nav-active" : ""}`}
+            onClick={() => { navigate("/reports" + (isFull ? "?preview=full" : isPartial ? "?preview=partial" : "")); setMobileMenu(false); }}
           >
             <FileText size={18} />
             <span className="db-nav-label">{t("Reports", "Rapports")}</span>

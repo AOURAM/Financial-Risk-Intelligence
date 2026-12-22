@@ -23,7 +23,8 @@ export type DashboardProps = {
     | "bankruptcy-risk"
     | "historical-analysis"
     | "simulator"
-    | "contract-risk";
+    | "contract-risk"
+    | "reports";
 
   renderContent?: (language: Language) => ReactNode;
 };
