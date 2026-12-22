@@ -234,11 +234,11 @@ export default function Sidebar({ context }: { context: WorkspaceContext }) {
         <div className="db-sidebar-footer">
           <div className="db-sidebar-utilities">
             {[
-              { icon: User, en: "Profile", fr: "Profil" },
-              { icon: Settings, en: "Settings", fr: "Paramètres" },
-              { icon: CircleHelp, en: "Help & Support", fr: "Aide et assistance" },
-            ].map(({ icon: Icon, en, fr }) => (
-              <button key={en} type="button" className="db-nav-item"            title={t(en, fr)} aria-label={t(en, fr)} onClick={() => { previewModule(t(en, fr)); setMobileMenu(false); }}>
+              { icon: User, id: "profile", en: "Profile", fr: "Profil" },
+              { icon: Settings, id: "settings", en: "Settings", fr: "Paramètres" },
+              { icon: CircleHelp, id: "help-support", en: "Help & Support", fr: "Aide et assistance" },
+            ].map(({ icon: Icon, id, en, fr }) => (
+              <button key={en} type="button" className={`db-nav-item ${section === id ? "db-nav-active" : ""}`} aria-current={section === id ? "page" : undefined} title={t(en, fr)} aria-label={t(en, fr)} onClick={() => { navigate("/" + id + (isFull ? "?preview=full" : isPartial ? "?preview=partial" : "")); setMobileMenu(false); }}>
                 <Icon size={18} /><span className="db-nav-label">{t(en, fr)}</span>
               </button>
             ))}

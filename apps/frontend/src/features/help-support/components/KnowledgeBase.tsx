@@ -1,0 +1,4 @@
+import {ChevronRight} from "lucide-react";
+import {categories,guides} from "../helpSupportData";
+import type {HelpWorkspace} from "../useHelpSupportWorkspace";
+export default function KnowledgeBase({w}:{w:HelpWorkspace}){const {t}=w;return <><div className="sh-tabs"><button aria-pressed={w.category==="all"} onClick={()=>w.setCategory("all")}>{t("All topics","Tous les sujets")}</button>{categories.map(([id,l])=><button key={id} aria-pressed={w.category===id} onClick={()=>w.setCategory(id)}>{t(...l)}</button>)}</div><section className="sh-card"><h2>{t("Knowledge base","Base de connaissances")}</h2><div className="sh-list">{guides.filter(g=>w.category==="all"||g.category===w.category).map(g=><button key={g.id} onClick={()=>w.open(g.id)}><div><strong>{t(...g.title)}</strong><span>{t(...g.summary)}</span></div><ChevronRight size={18}/></button>)}</div></section></>;}

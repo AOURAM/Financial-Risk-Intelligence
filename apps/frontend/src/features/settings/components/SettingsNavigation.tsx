@@ -1,0 +1,4 @@
+import {SlidersHorizontal,Shield,Bell,LockKeyhole,UserRound} from "lucide-react";
+import type {Section} from "../settings.types";
+import type {SettingsWorkspace} from "../useSettingsWorkspace";
+export default function SettingsNavigation({w}:{w:SettingsWorkspace}){const {t}=w;const tabs=[["general",t("General & appearance","Général et apparence"),SlidersHorizontal],["security",t("Security","Sécurité"),Shield],["notifications",t("Notifications","Notifications"),Bell],["privacy",t("Privacy & data","Confidentialité et données"),LockKeyhole],["account",t("Account management","Gestion du compte"),UserRound]] as const;return <nav className="sh-tabs" aria-label={t("Settings categories","Catégories de paramètres")}>{tabs.map(([id,label,Icon])=><button key={id} aria-current={w.section===id||id==="security"&&["sessions","restrictions"].includes(w.section)?"page":undefined} onClick={()=>w.navigate(id as Section)}><Icon size={16}/>{label}</button>)}</nav>;}

@@ -1,0 +1,11 @@
+import {useState} from "react";
+import type {Professional} from "../profile.types";
+import {professionalLimits} from "../profileData";
+import type {ProfileWorkspace} from "../useProfileWorkspace";
+export default function ProfessionalInformation({w,edit=false}:{w:ProfileWorkspace;edit?:boolean}){
+ const {t}=w,p=w.profile.professional,[draft,setDraft]=useState<Professional>({...p});
+ const labels:Record<keyof Professional,string>={title:t("Job title","Fonction"),department:t("Department","Département"),specialization:t("Professional specialization","Spécialisation"),bio:t("Professional biography (optional)","Biographie professionnelle (facultative)")};
+ const keys=Object.keys(labels) as (keyof Professional)[];
+ if(!edit)return <section className="pf-card"><header className="pf-card-head"><div><h2>{t("Professional information","Informations professionnelles")}</h2><p>{t("Internal role and area of expertise","Fonction interne et expertise")}</p></div><button className="pf-text-btn" onClick={()=>w.navigate("professional")}>{t("Edit","Modifier")}</button></header><dl className="pf-fields">{keys.map(k=><div key={k} className={k==="specialization"||k==="bio"?"pf-wide":""}><dt>{labels[k]}</dt><dd>{p[k]||"—"}</dd></div>)}</dl></section>;
+ return <section className="pf-card pf-edit"><h2>{t("Edit professional information","Modifier les informations professionnelles")}</h2><p>{t("Your job title is descriptive and does not change your assigned role.","Votre fonction est descriptive et ne modifie pas vos droits.")}</p><form onSubmit={e=>{e.preventDefault();w.saveProfessional(draft);}}><div className="pf-form-grid">{keys.map(k=><label key={k} className={k==="specialization"||k==="bio"?"pf-wide":""}><span>{labels[k]}</span>{k==="bio"?<textarea rows={5} value={draft[k]} maxLength={professionalLimits[k]} onChange={e=>setDraft(d=>({...d,[k]:e.target.value}))}/>:<input value={draft[k]} maxLength={professionalLimits[k]} onChange={e=>setDraft(d=>({...d,[k]:e.target.value}))}/>} {k==="bio"&&<small>{draft[k].length}/{professionalLimits[k]}</small>}</label>)}</div><div className="pf-form-actions"><button type="button" onClick={()=>w.navigate("overview")}>{t("Cancel","Annuler")}</button><button type="submit" className="pf-gold">{t("Save changes","Enregistrer")}</button></div></form></section>;
+}

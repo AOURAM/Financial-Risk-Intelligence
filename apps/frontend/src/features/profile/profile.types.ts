@@ -1,0 +1,10 @@
+export type Language="en"|"fr";
+export type Label=[string,string];
+export type Role="owner"|"admin"|"analyst"|"viewer";
+export type Capability="view"|"upload"|"diagnostics"|"simulate"|"reports"|"manage";
+export type Membership={id:string;organization:string;role:Role;joined:string;status:"active"|"pending"};
+export type Personal={firstName:string;lastName:string;email:string;phone:string;country:string;timezone:string};
+export type Professional={title:string;department:string;specialization:string;bio:string};
+export type Profile={personal:Personal;professional:Professional;created:string;emailStatus:"unverified"|"not-connected"};
+export type View="overview"|"personal"|"professional"|"memberships"|"permissions";
+export type Mode="demo"|"new";

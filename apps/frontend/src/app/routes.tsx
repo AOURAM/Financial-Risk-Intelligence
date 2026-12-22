@@ -19,6 +19,10 @@ import HistoricalAnalysisPage from "../features/historical-analysis/HistoricalAn
 
 import SimulatorPage from "../features/simulator/SimulatorPage";
 
+import ProfilePage from "../features/profile/ProfilePage";
+import SettingsPage from "../features/settings/SettingsPage";
+import HelpSupportPage from "../features/help-support/HelpSupportPage";
+
 import ReportsPage from "../features/reports/ReportsPage";
 
 import ContractRiskPage from "../features/contract-risk/ContractRiskPage";
@@ -48,6 +52,10 @@ export default function AppRoutes() {
       <Route path="/contract-risk" element={<ContractRiskPage />} />
 
       <Route path="/reports" element={<ReportsPage />} />
+
+      <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/help-support" element={<HelpSupportPage />} />
 
       <Route
         path="/diagnostics/financial-health"

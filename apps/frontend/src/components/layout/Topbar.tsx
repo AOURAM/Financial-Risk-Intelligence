@@ -4,7 +4,8 @@ import type { Language } from "../../features/dashboard/dashboardData";
 import type { WorkspaceContext } from "../../features/dashboard/useDashboardWorkspace";
 
 export default function Topbar({ context }: { context: WorkspaceContext }) {
-  const { dark, isEmpty, isFull, language, navigate, scrollToAttention, setDark, setLanguage, setMobileMenu, t } = context;
+  const { dark, section, isEmpty, isFull, language, navigate, scrollToAttention, setDark, setLanguage, setMobileMenu, t } = context;
+  const utility = section === "profile" || section === "settings" || section === "help-support";
   return (<header className="db-header">
           <div className="db-header-left">
 
@@ -18,13 +19,13 @@ export default function Topbar({ context }: { context: WorkspaceContext }) {
 
             <div className="db-company-heading">
               <strong>
-                {isEmpty
+                {section === "settings" ? t("Settings", "Paramètres") : section === "help-support" ? t("Help & Support", "Aide et assistance") : section === "profile" ? t("My profile", "Mon profil") : isEmpty
                   ? t("Your company", "Votre entreprise")
                   : sampleCompany.name}
               </strong>
 
               <span>
-                {isEmpty
+                {utility ? t("Workspace resources", "Ressources de l’espace") : isEmpty
                   ? t(
                       "No reporting period",
                       "Aucune période comptable"
@@ -38,7 +39,7 @@ export default function Topbar({ context }: { context: WorkspaceContext }) {
           </div>
 
           <div className="db-header-actions">
-<button
+{!utility && <><button
   className="db-primary-button db-upload-button"
   onClick={() =>
     navigate(
@@ -62,7 +63,7 @@ export default function Topbar({ context }: { context: WorkspaceContext }) {
             >
               <Bell size={18} />
               {isFull && <span className="db-notification-dot" />}
-            </button>
+            </button></>}
 
             <button
               className="db-icon-button"
