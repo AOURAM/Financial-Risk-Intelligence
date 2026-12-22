@@ -1,0 +1,9 @@
+import { Link } from "react-router-dom";
+import { History, Upload } from "lucide-react";
+import type { HistoricalWorkspace } from "../useHistoricalWorkspace";
+export default function HistoricalEmptyState({workspace:w}:{workspace:HistoricalWorkspace}){
+  const {t}=w;
+  return <section className="hist-card hist-empty"><div className="hist-empty-icon"><History size={32}/></div><h2>{t("No historical financial records available","Aucune donnée financière historique disponible")}</h2><p>{w.mode==="empty"?t("Historical financial extraction is not connected yet. Choose the fictional demonstration to explore the interface.","L'extraction des données historiques n'est pas encore connectée. Choisissez la démonstration fictive pour explorer l'interface."):t("No sample records are available for this company or filtered period.","Aucune donnée fictive n'est disponible pour cette entreprise ou période.")}</p>
+  <div className="hist-empty-grid">{[[t("Balance sheets","Bilans"),t("Comparable assets, liabilities and equity.","Actifs, passifs et capitaux propres comparables.")],[t("Income statements","Comptes de résultat"),t("Comparable revenue and profit periods.","Exercices comparables de CA et résultats.")],[t("Cash flow statements","Tableaux des flux"),t("Operating, investing and financing flows.","Flux opérationnels, d'investissement et de financement.")]].map(([title,desc])=><article key={title}><strong>{title}</strong><p>{desc}</p></article>)}</div>
+  <div className="hist-actions"><Link to={w.documentsPath} className="hist-gold"><Upload size={16}/>{t("Upload documents","Importer des documents")}</Link><button className="hist-secondary" onClick={()=>{if(w.mode==="full")w.reset();else w.changeMode("full");}}>{w.mode==="full"?t("Reset filters","Réinitialiser"):t("View demonstration","Voir la démonstration")}</button></div></section>;
+}

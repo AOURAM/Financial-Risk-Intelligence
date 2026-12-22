@@ -148,18 +148,17 @@ export default function Sidebar({ context }: { context: WorkspaceContext }) {
   </div>
 )}
 
-          <button
-            title={t("Historical analysis", "Analyse historique")} aria-label={t("Historical analysis", "Analyse historique")}
-            className="db-nav-item"
-            onClick={() =>
-              previewModule(
-                t("Historical analysis", "Analyse historique")
-              )
-            }
+          <Link
+            title={t("Historical analysis", "Analyse historique")}
+            aria-label={t("Historical analysis", "Analyse historique")}
+            aria-current={section === "historical-analysis" ? "page" : undefined}
+            className={`db-nav-item ${section === "historical-analysis" ? "db-nav-active" : ""}`}
+            to={`/historical-analysis${isFull ? "?preview=full" : isPartial ? "?preview=partial" : ""}`}
+            onClick={() => setMobileMenu(false)}
           >
             <History size={18} />
             <span className="db-nav-label">{t("Historical analysis", "Analyse historique")}</span>
-          </button>
+          </Link>
 
           <button
             title={t("Simulator", "Simulateur")} aria-label={t("Simulator", "Simulateur")}

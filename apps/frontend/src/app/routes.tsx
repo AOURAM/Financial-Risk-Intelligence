@@ -15,6 +15,8 @@ import FraudDetectionPage from "../features/diagnostics/fraud-detection/FraudDet
 import CashFlowPage from "../features/diagnostics/cash-flow/CashFlowPage";
 import BankruptcyRiskPage from "../features/diagnostics/bankruptcy-risk/BankruptcyRiskPage";
 
+import HistoricalAnalysisPage from "../features/historical-analysis/HistoricalAnalysisPage";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -32,6 +34,8 @@ export default function AppRoutes() {
       <Route path="/companies" element={<CompaniesPage />} />
 
       <Route path="/documents" element={<DocumentsPage />} />
+
+      <Route path="/historical-analysis" element={<HistoricalAnalysisPage />} />
 
       <Route
         path="/diagnostics/financial-health"
