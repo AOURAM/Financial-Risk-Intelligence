@@ -21,7 +21,8 @@ export type DashboardProps = {
     | "fraud-detection"
     | "cash-flow"
     | "bankruptcy-risk"
-    | "historical-analysis";
+    | "historical-analysis"
+    | "simulator";
 
   renderContent?: (language: Language) => ReactNode;
 };

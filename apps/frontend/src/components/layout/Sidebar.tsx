@@ -160,16 +160,16 @@ export default function Sidebar({ context }: { context: WorkspaceContext }) {
             <span className="db-nav-label">{t("Historical analysis", "Analyse historique")}</span>
           </Link>
 
-          <button
+          <Link
             title={t("Simulator", "Simulateur")} aria-label={t("Simulator", "Simulateur")}
-            className="db-nav-item"
-            onClick={() =>
-              previewModule(t("Simulator", "Simulateur"))
-            }
+            aria-current={section === "simulator" ? "page" : undefined}
+            className={`db-nav-item ${section === "simulator" ? "db-nav-active" : ""}`}
+            to={`/simulator${isFull ? "?preview=full" : isPartial ? "?preview=partial" : ""}`}
+            onClick={() => setMobileMenu(false)}
           >
             <SlidersHorizontal size={18} />
             <span className="db-nav-label">{t("Simulator", "Simulateur")}</span>
-          </button>
+          </Link>
 
           <button
             title={t("Reports", "Rapports")} aria-label={t("Reports", "Rapports")}

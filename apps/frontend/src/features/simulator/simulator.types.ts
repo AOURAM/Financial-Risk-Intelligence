@@ -1,0 +1,9 @@
+export type Module = "health"|"credit"|"fraud"|"cash"|"bankruptcy";
+export type Mode = "full"|"partial"|"empty";
+export type Unit = "money"|"percent"|"ratio"|"count"|"months";
+export type Label = [string,string];
+export type Metric = {id:string; label:Label; unit:Unit; baseline:number|null; value:number|null};
+export type Driver = {id:string; label:Label; min:number; max:number; step:number; initial:number; full?:boolean};
+export type Week = {receipts:number; payments:number; committed:number; capex:number; financing:number; repayment:number};
+export type Scenario = {id:number; name:string; values:Record<string,number>; weeks:Week[]; start:string; ready:boolean};
+export type Result = {metrics:Metric[]; chart:{label:string; baseline?:number|null; simulated:number|null; secondary?:number|null}[]; table?:{headers:Label[]; rows:(string|number|null)[][]}; notes:Label[]; error?:Label; chartTitle:Label; series?:[Label,Label]};

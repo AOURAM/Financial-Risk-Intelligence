@@ -17,6 +17,8 @@ import BankruptcyRiskPage from "../features/diagnostics/bankruptcy-risk/Bankrupt
 
 import HistoricalAnalysisPage from "../features/historical-analysis/HistoricalAnalysisPage";
 
+import SimulatorPage from "../features/simulator/SimulatorPage";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -36,6 +38,8 @@ export default function AppRoutes() {
       <Route path="/documents" element={<DocumentsPage />} />
 
       <Route path="/historical-analysis" element={<HistoricalAnalysisPage />} />
+
+      <Route path="/simulator" element={<SimulatorPage />} />
 
       <Route
         path="/diagnostics/financial-health"

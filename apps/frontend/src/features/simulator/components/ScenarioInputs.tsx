@@ -1,0 +1,20 @@
+import type {Workspace} from "../useSimulatorWorkspace";
+import type {Week} from "../simulator.types";
+import {presets} from "../simulatorData";
+export default function ScenarioInputs({w}:{w:Workspace}){
+ const {t,l}=w;
+ const weekCols:[keyof Week,string,string][]=[["receipts","Est. receipts","Enc. estimés"],["payments","Est. payments","Déc. estimés"],["committed","Commitments*","Engagements*"],["capex","CapEx","Invest."],["financing","Financing in","Financement"],["repayment","Debt repayment","Remboursement"]];
+ const cash=w.module==="cash";
+ return <section className="sim-card sim-inputs"><div className="sim-heading"><h2>{t("Scenario configuration","Configuration du scénario")}</h2><span className="sim-badge">{t("Editable assumptions","Hypothèses modifiables")}</span></div>
+ <label className="sim-field">{t("Scenario","Scénario")}<select value={w.scenario.id} onChange={e=>w.setActive(Number(e.target.value))}>{w.scenarios.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+ <label className="sim-field">{t("Scenario name","Nom du scénario")}<input value={w.scenario.name} maxLength={60} onChange={e=>w.update({name:e.target.value})}/></label>
+ <div className="sim-presets">{presets.filter(p=>p[2][w.module]).map(p=><button key={p[0]} onClick={()=>w.preset(p[0])}>{l(p[1])}</button>)}</div>
+ {w.drivers.map(d=>{
+  const disabled=(w.eligible==="partial"&&(d.full||(["health","bankruptcy"].includes(w.module)&&d.id!=="revenue")||cash));
+  const value=w.scenario.values[d.id];
+  const select=d.id==="frequency"||d.id==="structure";
+  return <div className="sim-driver" key={d.id}><label htmlFor={"sim-"+d.id}>{l(d.label)}</label>{select?<select id={"sim-"+d.id} value={value} disabled={disabled} onChange={e=>w.setValue(d.id,Number(e.target.value))}>{(d.id==="frequency"?[[1,t("Annual","Annuel")],[2,t("Semiannual","Semestriel")],[4,t("Quarterly","Trimestriel")],[12,t("Monthly","Mensuel")]]:[[0,t("Equal principal","Capital constant")],[1,t("Interest-only / bullet","In fine")]]).map(([val,label])=><option key={val} value={val}>{label}</option>)}</select>:<div className="sim-slider"><input type="range" aria-label={l(d.label)} min={d.min} max={d.max} step={d.step} value={value} disabled={disabled} onChange={e=>w.setValue(d.id,Number(e.target.value))}/><input id={"sim-"+d.id} type="number" min={d.min} max={d.max} step={d.step} value={value} disabled={disabled} onChange={e=>{const v=e.target.valueAsNumber;if(Number.isFinite(v))w.setValue(d.id,v)}}/></div>}{disabled&&<small>{t("Missing evidence","Données manquantes")}</small>}</div>;
+ })}
+ {cash&&w.eligible==="full"&&<><label className="sim-field">{t("First week start date","Date de début") }<input type="date" value={w.scenario.start} onChange={e=>w.update({start:e.target.value,ready:false})}/></label><p>{t("All schedule entries are illustrative M MAD; *commitments are hypothetical as well.","Montants illustratifs en M MAD ; *engagements également hypothétiques.")}</p><div className="sim-table-wrap"><table><thead><tr><th>{t("Week","Sem.")}</th>{weekCols.map(([key,en,fr])=><th key={key}>{t(en,fr)}</th>)}</tr></thead><tbody>{w.scenario.weeks.map((week,i)=><tr key={i}><td>{i+1}</td>{weekCols.map(([key,en,fr])=><td key={key}><input aria-label={t(en,fr)+" "+(i+1)} type="number" min={0} max={1000} step=".1" value={week[key]} onChange={e=>{const value=e.target.valueAsNumber;if(Number.isFinite(value))w.update({weeks:w.scenario.weeks.map((row,n)=>n===i?{...row,[key]:value}:row),ready:false})}}/></td>)}</tr>)}</tbody></table></div><label className="sim-check"><input type="checkbox" checked={w.scenario.ready} onChange={e=>w.update({ready:e.target.checked})}/>{t("I confirm these hypothetical dated inputs.","Je confirme ces flux datés hypothétiques.")}</label></>}
+ <div className="sim-actions sim-form-actions"><button onClick={w.reset}>{t("Reset","Réinitialiser")}</button><button className="sim-gold" onClick={()=>w.exportCsv()}>{t("Export current scenario","Exporter le scénario")}</button></div><p>{t("Results recalculate as inputs change.","Les résultats sont recalculés à chaque modification.")}</p></section>;
+}
