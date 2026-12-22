@@ -1,15 +1,42 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { LayoutDashboard, Building2, FolderOpen, Activity, History, SlidersHorizontal, FileText, ChevronDown, ChevronLeft, ChevronRight, User, Settings, CircleHelp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { LayoutDashboard, Building2, FolderOpen, Activity, History, SlidersHorizontal, ClipboardCheck, FileText, ChevronDown, ChevronLeft, ChevronRight, User, Settings, CircleHelp } from "lucide-react";
 import { diagnostics } from "../../features/dashboard/dashboardData";
 import type { WorkspaceContext } from "../../features/dashboard/useDashboardWorkspace";
 import { RadarLogo } from "./Brand";
+import { contractViews, contractViewQuery, readContractView, type View } from "../../features/contract-risk/contractNavigation";
 
 export default function Sidebar({ context }: { context: WorkspaceContext }) {
   const { diagnosticsOpen, isEmpty, isFull, isPartial, language, navigate, previewModule, section, setDiagnosticsOpen, setMobileMenu, t } = context;
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem("fri-sidebar-collapsed") === "true"; } catch { return false; }
   });
+  const [searchParams] = useSearchParams();
+  const currentContractView = readContractView(searchParams.get("contractView"));
+  const [contractOpen, setContractOpen] = useState(section === "contract-risk");
+  useEffect(() => {
+    if (section === "contract-risk") setContractOpen(true);
+  }, [section, currentContractView]);
+  function navigateContract(view: View) {
+    const params = section === "contract-risk" ? new URLSearchParams(searchParams) : new URLSearchParams();
+    if (section !== "contract-risk") {
+      if (isFull) params.set("preview", "full");
+      else if (isPartial) params.set("preview", "partial");
+    }
+    const query = contractViewQuery(params, view).toString();
+    navigate("/contract-risk" + (query ? "?" + query : ""));
+    setMobileMenu(false);
+  }
+  function toggleContract() {
+    if (collapsed && window.matchMedia("(min-width: 951px)").matches) {
+      toggleSidebar();
+      setContractOpen(true);
+      if (section !== "contract-risk") navigateContract("list");
+    } else if (section !== "contract-risk") {
+      setContractOpen(true);
+      navigateContract("list");
+    } else setContractOpen(prev => !prev);
+  }
   function toggleSidebar() {
     setCollapsed(prev => {
       const next = !prev;
@@ -170,6 +197,28 @@ export default function Sidebar({ context }: { context: WorkspaceContext }) {
             <SlidersHorizontal size={18} />
             <span className="db-nav-label">{t("Simulator", "Simulateur")}</span>
           </Link>
+
+          <button
+            type="button"
+            title={t("Contract Risk", "Risque contractuel")}
+            aria-label={t("Contract Risk", "Risque contractuel")}
+            aria-expanded={contractOpen}
+            className={`db-nav-item ${section === "contract-risk" ? "db-nav-active" : ""}`}
+            onClick={toggleContract}
+          >
+            <ClipboardCheck size={18} />
+            <span className="db-nav-label">{t("Contract Risk", "Risque contractuel")}</span>
+            <ChevronDown size={14} className={contractOpen ? "db-chevron-open" : ""}/>
+          </button>
+          {contractOpen && (
+            <div className="db-subnavigation">
+              <button type="button" aria-current={section==="contract-risk" && currentContractView==="list" ? "page" : undefined} onClick={()=>navigateContract("list")}>{t("Contracts overview", "Vue des contrats")}</button>
+              {contractViews.map(([id,en,fr])=>(
+                <button type="button" key={id} aria-current={section==="contract-risk" && currentContractView===id ? "page" : undefined} onClick={()=>navigateContract(id)}>{t(en,fr)}</button>
+              ))}
+            </div>
+          )}
+
 
           <button
             title={t("Reports", "Rapports")} aria-label={t("Reports", "Rapports")}

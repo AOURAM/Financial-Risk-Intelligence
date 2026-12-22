@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    FRI — Dashboard Design System
    ========================================= */
 
@@ -1409,3 +1409,24 @@ body:has(.fri-dashboard.db-dark),
 }
 @media (max-height: 650px) { .db-workspace-disclaimer { display: none; } }
 @media (prefers-reduced-motion: reduce) { .db-sidebar { transition: none; } }
+
+/* Shared brand alignment: icon and two-line wordmark vertically centered. */
+.fri-dashboard { --db-sidebar-width: 282px; }
+.fri-dashboard .db-brand-row { align-items:center; gap:6px; }
+.fri-dashboard .db-brand { align-items:center; gap:8px; padding:6px 0; min-width:0; }
+.fri-dashboard .db-logo { width:57px; height:57px; flex-shrink:0; }
+.fri-dashboard .db-brand-text { justify-content:center; gap:3px; min-width:0; }
+.fri-dashboard .db-brand-text strong { font-size:24px; line-height:1; letter-spacing:.02em; }
+.fri-dashboard .db-brand-text span { max-width:none; white-space:nowrap; text-transform:none; font-size:10.5px; letter-spacing:0; line-height:1.25; color:#bdd0ce; }
+@media(min-width:951px){
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand-row { flex-direction:column; gap:8px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-logo { width:43px; height:43px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand-text { display:none; }
+}
+@media(max-width:950px){
+  .fri-dashboard .db-sidebar { width:min(282px,90vw); }
+}
+@media(max-width:320px){
+  .fri-dashboard .db-logo {width:48px;height:48px;}
+  .fri-dashboard .db-brand-text span{font-size:9px;}
+}

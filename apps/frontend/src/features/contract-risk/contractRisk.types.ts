@@ -1,0 +1,9 @@
+export type Language="en"|"fr";
+export type Label=[string,string];
+export type Status="proposed"|"review"|"signed"|"completed";
+export type Milestone={id:number;name:string;day:number|null;share:number|null};
+export type Cost={id:number;name:string;label?:Label;amount:number|null;day:number|null;payment:"supplier"|"immediate"};
+export type Contract={id:string;name:string;customer:string;value:number|null;currency:string;start:string;end:string;advance:number|null;retention:number|null;release:number|null;customerDays:number|null;supplierDays:number|null;milestones:Milestone[];costs:Cost[];status:Status;fictional:boolean};
+export type Terms={name:string;advance:number|null;retention:number|null;customerDays:number|null;supplierDays:number|null;delay:number;costShock:number;priceShock:number};
+export type Event={day:number;date:string;label:string;inflow:number;outflow:number;net:number;receipts:number;expenses:number;cash:number;companyCash:number|null};
+export type Assessment={value:number|null;cost:number|null;profit:number|null;margin:number|null;gap:number|null;lowest:number|null;companyLowest:number|null;breakEven:string|null;trough:string|null;events:Event[];missing:Label[];validSchedule:boolean};
