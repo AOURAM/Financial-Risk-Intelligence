@@ -1370,63 +1370,81 @@ body:has(.fri-dashboard.db-dark),
   }
 }
 
-/* Shared compact navigation */
-.fri-dashboard { --db-sidebar-width: 252px; }
-.db-sidebar { padding: 16px 10px; overflow: hidden; height: 100dvh; transition: width .2s ease, flex-basis .2s ease; }
-.db-brand-row { display: flex; align-items: center; flex-shrink: 0; gap: 4px; padding-bottom: 12px; }
-.db-brand { padding: 6px 2px; gap: 9px; min-width: 0; flex: 1; }
-.db-logo { width: 48px; height: 48px; }
-.db-brand-text strong { font-size: 26px; }
-.db-brand-text span { font-size: 9px; letter-spacing: .07em; max-width: 115px; }
-.db-collapse-toggle { flex: 0 0 29px; width: 29px; height: 32px; background: transparent; border: 1px solid #345455; border-radius: 6px; color: #dbe5e3; display: grid; place-items: center; }
-.db-navigation { overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: #365657 transparent; padding-right: 2px; }
-.db-navigation::-webkit-scrollbar { width: 4px; }
-.db-navigation::-webkit-scrollbar-thumb { background: #365657; border-radius: 4px; }
-.db-nav-heading { padding: 11px 10px 5px; font-size: 10px; }
-.fri-dashboard .db-nav-item { min-height: 36px; padding: 8px 10px; flex-shrink: 0; gap: 10px; }
-.fri-dashboard .db-subnavigation button { padding: 8px 6px; }
-.fri-dashboard .db-subnavigation button[aria-current="page"] { background: #274a4b; color: #e6cb8d; font-weight: 600; }
-.db-sidebar-footer { flex-shrink: 0; margin-top: 8px; padding: 8px 0 0; }
-.db-workspace-disclaimer { padding: 6px 8px 0; }
-.db-workspace-disclaimer p { line-height: 1.4; }
-.db-sidebar-utilities { display: grid; gap: 2px; }
-@media (min-width: 951px) {
-  .db-sidebar[data-collapsed="true"] { width: 72px; flex-basis: 72px; padding-inline: 8px; }
-  .db-sidebar[data-collapsed="true"] .db-brand-row { flex-direction: column; gap: 8px; }
-  .db-sidebar[data-collapsed="true"] .db-brand { padding: 2px; flex: none; }
-  .db-sidebar[data-collapsed="true"] .db-logo { width: 43px; height: 43px; }
-  .db-sidebar[data-collapsed="true"] .db-brand-text,
-  .db-sidebar[data-collapsed="true"] .db-nav-heading,
-  .db-sidebar[data-collapsed="true"] .db-nav-label,
-  .db-sidebar[data-collapsed="true"] .db-subnavigation,
-  .db-sidebar[data-collapsed="true"] .db-nav-item > svg:nth-of-type(2),
-  .db-sidebar[data-collapsed="true"] .db-workspace-disclaimer { display: none; }
-  .db-sidebar[data-collapsed="true"] .db-nav-item { justify-content: center; padding: 9px; min-height: 42px; }
+/* Compact FRI navigation — shared across all workspaces. */
+.fri-dashboard { --db-sidebar-width: 248px; }
+.fri-dashboard .db-sidebar {
+  height: 100vh; height: 100dvh; padding: 12px 10px 10px;
+  overflow: hidden; background: var(--db-sidebar);
+  transition: width .2s ease, flex-basis .2s ease;
 }
-@media (max-width: 950px) {
-  .db-sidebar { width: min(252px, 90vw); transition: transform .2s ease; }
-  .db-collapse-toggle { display: none; }
+.fri-dashboard .db-brand-row {
+  display: flex; align-items: center; flex-shrink: 0; gap: 7px;
+  padding: 5px 2px 15px; margin-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
 }
-@media (max-height: 650px) { .db-workspace-disclaimer { display: none; } }
-@media (prefers-reduced-motion: reduce) { .db-sidebar { transition: none; } }
-
-/* Shared brand alignment: icon and two-line wordmark vertically centered. */
-.fri-dashboard { --db-sidebar-width: 282px; }
-.fri-dashboard .db-brand-row { align-items:center; gap:6px; }
-.fri-dashboard .db-brand { align-items:center; gap:8px; padding:6px 0; min-width:0; }
-.fri-dashboard .db-logo { width:57px; height:57px; flex-shrink:0; }
-.fri-dashboard .db-brand-text { justify-content:center; gap:3px; min-width:0; }
-.fri-dashboard .db-brand-text strong { font-size:24px; line-height:1; letter-spacing:.02em; }
-.fri-dashboard .db-brand-text span { max-width:none; white-space:nowrap; text-transform:none; font-size:10.5px; letter-spacing:0; line-height:1.25; color:#bdd0ce; }
-@media(min-width:951px){
-  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand-row { flex-direction:column; gap:8px; }
-  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-logo { width:43px; height:43px; }
-  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand-text { display:none; }
+.fri-dashboard .db-brand { display:flex; align-items:center; flex:1; min-width:0; padding:0; gap:8px; }
+.fri-dashboard .db-logo { width:37px; height:37px; flex-shrink:0; }
+.fri-dashboard .db-brand-text { display:flex; flex-direction:column; justify-content:center; gap:3px; min-width:0; }
+.fri-dashboard .db-brand-text strong {
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
-@media(max-width:950px){
-  .fri-dashboard .db-sidebar { width:min(282px,90vw); }
+.fri-dashboard .db-brand-text span { max-width:none; white-space:nowrap; text-transform:none; font-size:9px; letter-spacing:0; line-height:1.4; color:#bdd0ce; }
+.fri-dashboard .db-collapse-toggle {
+  flex:0 0 26px; width:26px; height:30px; display:grid; place-items:center;
+  background:transparent; border:1px solid transparent; border-radius:6px; color:#c2d2d0;
 }
-@media(max-width:320px){
-  .fri-dashboard .db-logo {width:48px;height:48px;}
-  .fri-dashboard .db-brand-text span{font-size:9px;}
+.fri-dashboard .db-collapse-toggle:hover { border-color:#466365; background:#244244; color:#fff; }
+.fri-dashboard .db-navigation {
+  overflow-y:auto; overflow-x:hidden; min-height:0; flex:1;
+  display:flex; flex-direction:column; gap:12px; padding:2px 2px 4px;
+  scrollbar-width:thin; scrollbar-color:#335153 transparent;
 }
+.db-navigation::-webkit-scrollbar { width:4px; }
+.db-navigation::-webkit-scrollbar-thumb { background:#335153; border-radius:4px; }
+.fri-dashboard .db-nav-group { display:flex; flex-direction:column; gap:2px; flex-shrink:0; }
+.fri-dashboard .db-nav-heading { padding:6px 10px 4px; color:#91afac; font-size:10px; line-height:1.3; font-weight:600; letter-spacing:.07em; }
+.fri-dashboard .db-nav-item { min-height:34px; padding:7px 9px; gap:10px; flex-shrink:0; border-radius:7px; font-size:12px; line-height:1.25; color:#d0dedc; }
+.fri-dashboard .db-nav-item .db-nav-label { overflow-wrap:anywhere; min-width:0; }
+.fri-dashboard .db-nav-item:hover { color:#ffffff; background:rgba(255,255,255,.06); }
+.fri-dashboard .db-nav-active { color:#fff; background:#1b5154; font-weight:600; }
+.fri-dashboard .db-nav-active:hover { background:#22595b; }
+.fri-dashboard .db-nav-active > svg:first-child { color:#dfbd7d; }
+.fri-dashboard .db-sidebar :is(a,button):focus-visible { outline:2px solid var(--db-gold); outline-offset:-2px; }
+.fri-dashboard .db-contract-subnav { margin:1px 0 3px 18px; padding-left:8px; gap:1px; }
+.fri-dashboard .db-contract-subnav[hidden] { display:none; }
+.fri-dashboard .db-subnavigation button { padding:7px 9px; line-height:1.35; font-size:11.5px; }
+.fri-dashboard .db-subnavigation button[aria-current="page"] { background:#24494b; color:#f0d69e; font-weight:600; }
+.fri-dashboard .db-sidebar-footer { margin:8px 0 0; padding:7px 2px 0; flex-shrink:0; border-top:1px solid rgba(255,255,255,.09); }
+.fri-dashboard .db-sidebar-utilities { display:grid; gap:2px; }
+.fri-dashboard .db-account-card { display:flex; align-items:center; gap:10px; margin-top:8px; padding:9px 7px 3px; border-top:1px solid rgba(255,255,255,.09); border-radius:0 0 7px 7px; color:#e0edeb; }
+.fri-dashboard .db-account-card:hover { background:rgba(255,255,255,.05); }
+.fri-dashboard .db-account-avatar { flex:0 0 31px; width:31px; height:31px; display:grid; place-items:center; background:#245254; color:#f0dbac; border-radius:50%; }
+.fri-dashboard .db-account-copy { min-width:0; display:flex; flex-direction:column; gap:2px; line-height:1.35; }
+.fri-dashboard .db-account-copy strong { font-size:11.5px; color:#edf4f2; overflow-wrap:anywhere; }
+.fri-dashboard .db-account-copy > span { font-size:10px; color:#a9c0bd; overflow-wrap:anywhere; }
+@media(min-width:951px) {
+  .fri-dashboard .db-sidebar[data-collapsed="true"] { width:64px; flex-basis:64px; padding-inline:7px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand-row { flex-direction:column; padding:4px 0 8px; gap:5px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-brand { flex:none; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-logo { width:35px; height:35px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] :is(.db-brand-text,.db-nav-heading,.db-nav-label,.db-subnavigation,.db-nav-item > svg:nth-of-type(2),.db-account-copy) { display:none; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-nav-item { justify-content:center; padding:7px; min-height:35px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-nav-group + .db-nav-group { border-top:1px solid rgba(255,255,255,.09); padding-top:6px; }
+  .fri-dashboard .db-sidebar[data-collapsed="true"] .db-account-card { justify-content:center; padding-inline:0; }
+}
+@media(max-width:950px) {
+  .fri-dashboard .db-sidebar { width:min(248px,90vw); transition:transform .2s ease; }
+  .fri-dashboard .db-collapse-toggle { display:none; }
+}
+@media(max-height:700px) {
+  .fri-dashboard .db-sidebar { padding-block:8px; }
+  .fri-dashboard .db-brand-row { padding-bottom:8px; margin-bottom:3px; }
+  .fri-dashboard .db-navigation { gap:7px; }
+  .fri-dashboard .db-nav-item { min-height:32px; padding-block:6px; }
+  .fri-dashboard .db-account-card { margin-top:5px; padding-top:5px; }
+}
+@media(max-height:430px) { .fri-dashboard .db-account-card { display:none; } }
+@media(prefers-reduced-motion:reduce) { .fri-dashboard .db-sidebar { transition:none; } }
